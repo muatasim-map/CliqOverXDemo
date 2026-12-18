@@ -1,6 +1,6 @@
 /* section:statement: from the HTML version's <style data-8b-part="section:statement"> block */
 @layer template.sections {
-#statement { position: relative; padding: clamp(104px, 14vh, 180px) var(--space-1) calc(var(--space-2) * 0.9); background: var(--color-2); }
+#statement { position: relative; padding: clamp(104px, 14vh, 180px) var(--space-1) calc(var(--space-2) * 0.9); background: var(--color-2); color: var(--color-1); border-top: 1px solid color-mix(in srgb, var(--color-1) 10%, transparent); }
 #statement .statement__title { font-size: clamp(42px, 8.7vw, 140px); line-height: 0.9; }
 #statement .statement__line { display: block; }
 #statement .statement__serif { color: var(--color-1); padding-right: 0.04em; }

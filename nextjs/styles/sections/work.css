@@ -1,12 +1,12 @@
 /* section:work: from the HTML version's <style data-8b-part="section:work"> block */
 @layer template.sections {
-#work { position: relative; color: var(--color-2); }
-#work .work__plate { position: absolute; inset: 0 0 -2px; background: var(--color-1); }
+#work { position: relative; color: var(--color-1); }
+#work .work__plate { position: absolute; inset: 0 0 -2px; background: var(--color-2); }
 #work .work__stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: clamp(28px, 4vh, 48px); padding: clamp(104px, 14vh, 180px) var(--space-1) var(--space-2); }
 #work .work__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; }
-#work .work__lead { max-width: 25rem; color: var(--color-5); }
+#work .work__lead { max-width: 25rem; color: var(--color-6); }
 #work .work__track { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-#work .case { position: relative; display: block; overflow: hidden; border-radius: var(--radius-1); background: var(--color-7); aspect-ratio: 4 / 5; }
+#work .case { position: relative; display: block; overflow: hidden; border-radius: var(--radius-1); background: var(--color-7); color: var(--color-2); aspect-ratio: 4 / 5; }
 #work .case__link { position: relative; display: block; width: 100%; height: 100%; color: inherit; text-decoration: none; }
 #work .case__media { position: absolute; inset: 0; overflow: hidden; }
 #work .case__img { position: absolute; top: 0; left: -7%; width: 114%; max-width: none; height: 100%; object-fit: cover; }

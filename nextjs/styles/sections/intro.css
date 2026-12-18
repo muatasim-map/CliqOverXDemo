@@ -28,8 +28,8 @@
     z-index: 90;
     display: grid;
     place-items: center;
-    background: var(--color-1);
-    color: var(--color-2);
+    background: var(--color-2);
+    color: var(--color-1);
     overflow: hidden;
     pointer-events: auto;
   }
@@ -82,7 +82,7 @@
     font-weight: 300;
     line-height: 1;
     letter-spacing: -0.02em;
-    color: rgba(255, 255, 255, 0.72);
+    color: color-mix(in srgb, var(--color-1) 58%, transparent);
     opacity: 0;
     margin: 0;
     pointer-events: none;
@@ -109,7 +109,7 @@
     font-weight: 800;
     line-height: 0.9;
     letter-spacing: -0.055em;
-    color: var(--color-2);
+    color: var(--color-1);
   }
 
   /* Scene 03: expressive editorial serif italic desired */
@@ -120,7 +120,7 @@
     font-size: clamp(54px, 9.8vw, 152px);
     line-height: 0.86;
     letter-spacing: -0.025em;
-    color: var(--color-2);
+    color: var(--color-1);
   }
 
   /* Scene 04: decisive condensed-tight chosen + measured period anchor */
@@ -130,7 +130,7 @@
     font-weight: 800;
     line-height: 0.88;
     letter-spacing: -0.058em;
-    color: var(--color-2);
+    color: var(--color-1);
   }
 
   #intro .intro__punct-anchor {

@@ -1,14 +1,14 @@
 /* section:showreel (S06): 5-phase 3D Edge-to-Face Reveal + Apple-keynote Graphite Black Titanium hardware */
 @layer template.sections {
-#showreel { position: relative; z-index: 4; background: var(--color-1); color: var(--color-2); overflow: clip; }
+#showreel { position: relative; z-index: 4; background: var(--color-2); color: var(--color-1); overflow: clip; }
 #showreel .showreel__stage { position: relative; display: grid; place-items: center; width: 100%; height: 100svh; min-height: 580px; padding: clamp(82px, 9.6svh, 96px) var(--space-1) clamp(50px, 6.2svh, 62px); overflow: clip; }
 #showreel .showreel__wash { position: absolute; inset: 0; z-index: 0; background: var(--color-2); opacity: 0; pointer-events: none; }
 
 /* Experimental monumental typography (solid + contour layers split horizontally around device) */
 #showreel .showreel__title { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; margin: 0; }
 #showreel .showreel__line { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--font-1); font-size: clamp(34px, min(5.8vw, 9.2svh), 92px); font-weight: 800; line-height: 0.88; letter-spacing: -0.055em; will-change: transform, opacity; }
-#showreel .showreel__solid { display: block; color: var(--color-2); will-change: opacity; }
-#showreel .showreel__stroke { position: absolute; inset: 0; display: block; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-2) 72%, transparent); opacity: 0; will-change: opacity; }
+#showreel .showreel__solid { display: block; color: var(--color-1); will-change: opacity; }
+#showreel .showreel__stroke { position: absolute; inset: 0; display: block; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-1) 48%, transparent); opacity: 0; will-change: opacity; }
 
 /* 3D Perspective Stage & Nested Transform Wrappers (~84svh max with sleek edge-to-edge screen ratio) */
 #showreel .showreel__scene {
@@ -254,11 +254,11 @@
 #showreel .showreel__video { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
 
 /* Minimal compact playback controls placed cleanly below the phone frame */
-#showreel .showreel__controls { position: absolute; left: 50%; bottom: -48px; z-index: 5; display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid color-mix(in srgb, var(--color-2) 16%, transparent); border-radius: var(--radius-2); background: color-mix(in srgb, var(--color-1) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transform: translateX(-50%); will-change: transform, opacity; }
-#showreel .showreel__ctrl { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: var(--radius-2); background: transparent; color: var(--color-2); cursor: pointer; transition: background-color .25s, color .25s; }
+#showreel .showreel__controls { position: absolute; left: 50%; bottom: -48px; z-index: 5; display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid color-mix(in srgb, var(--color-1) 14%, transparent); border-radius: var(--radius-2); background: color-mix(in srgb, var(--color-2) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 8px 24px rgba(13, 12, 17, 0.12); transform: translateX(-50%); will-change: transform, opacity; }
+#showreel .showreel__ctrl { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: var(--radius-2); background: transparent; color: var(--color-1); cursor: pointer; transition: background-color .25s, color .25s; }
 #showreel .showreel__ctrl svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #showreel .showreel__ctrl[data-active="true"] { background: var(--color-3); color: var(--color-2); }
-@media (hover: hover) { #showreel .showreel__ctrl:hover { background: color-mix(in srgb, var(--color-2) 14%, transparent); } #showreel .showreel__ctrl[data-active="true"]:hover { background: var(--color-3); } }
+@media (hover: hover) { #showreel .showreel__ctrl:hover { background: color-mix(in srgb, var(--color-1) 10%, transparent); } #showreel .showreel__ctrl[data-active="true"]:hover { background: var(--color-3); } }
 #showreel .showreel__ctrl:focus-visible { outline: 2px solid var(--color-3); outline-offset: 2px; }
 
 /* Connecting Cliqover red dot for Exit handoff into #method */

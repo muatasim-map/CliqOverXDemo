@@ -1,10 +1,11 @@
 /* section:capabilities: from the HTML version's <style data-8b-part="section:capabilities"> block */
 @layer template.sections {
-#capabilities { position: relative; padding: clamp(108px, 13.5svh, 152px) var(--space-1) var(--space-2); background: var(--color-1); color: var(--color-2); }
+#capabilities { position: relative; padding: clamp(108px, 13.5svh, 152px) var(--space-1) var(--space-2); background: var(--color-3); color: var(--color-2); }
+#capabilities #capabilities-title .m-dot { background: var(--color-2); }
 #capabilities .capabilities__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-bottom: clamp(40px, 7vh, 80px); }
-#capabilities .capabilities__lead { max-width: 27rem; color: var(--color-5); }
+#capabilities .capabilities__lead { max-width: 27rem; color: rgba(255, 255, 255, 0.86); }
 #capabilities .capabilities__deck { display: grid; gap: 20px; }
-#capabilities .service { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: clamp(18px, 2.4vw, 34px); overflow: hidden; box-shadow: var(--shadow-1); }
+#capabilities .service { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: clamp(18px, 2.4vw, 34px); overflow: hidden; background: var(--color-2); box-shadow: 0 -18px 50px color-mix(in srgb, var(--color-1) 20%, transparent); }
 #capabilities .service__text { display: flex; flex-direction: column; gap: 16px; }
 #capabilities .service__line { max-width: 30rem; color: var(--color-6); }
 #capabilities .service__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; color: var(--color-6); }

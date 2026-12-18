@@ -11,15 +11,15 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 type LogoTheme = 'dark' | 'light' | 'red';
 
 const SECTION_THEME: Record<string, LogoTheme> = {
-  hero: 'dark',
+  hero: 'light',
   statement: 'light',
-  capabilities: 'dark',
-  work: 'dark',
-  again: 'dark',
-  showreel: 'dark',
+  capabilities: 'red',
+  work: 'light',
+  again: 'red',
+  showreel: 'light',
   method: 'light',
   contact: 'red',
-  footer: 'dark',
+  footer: 'red',
 };
 
 /** navigation: fixed top bar with transparent adaptive Cliqover logo, section links, Start a project CTA, and phone menu */

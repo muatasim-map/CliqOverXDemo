@@ -175,13 +175,13 @@ export default function FluidCursor() {
         return;
       }
 
-      // Adaptive contrast on red #contact, crimson buttons, back-to-top circle, and red periods
-      const inContact = Boolean(target.closest('#contact'));
-      const inSurface = Boolean(target.closest('.m-surface'));
+      // Adaptive contrast on red sections (#capabilities, #again, #contact, #footer) unless inside a white surface/card
+      const inRedSection = Boolean(target.closest('#capabilities, #again, #contact, #footer'));
+      const inLightCard = Boolean(target.closest('.m-surface, .service, .footer__backtop'));
       const onRedSurface = Boolean(
-        target.closest('.m-btn, .footer__backtop, .showreel__ctrl[data-active="true"], .footer__aperture, .hero__aperture')
+        target.closest('.m-btn, .showreel__ctrl[data-active="true"], .footer__aperture, .hero__aperture')
       );
-      applyContrast((inContact && !inSurface) || onRedSurface ? 'white' : 'red');
+      applyContrast((inRedSection && !inLightCard) || onRedSurface ? 'white' : 'red');
 
       // Preserve native form controls
       if (target.closest(FORM_SELECTOR)) {
