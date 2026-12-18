@@ -106,43 +106,11 @@ export default function Navigation() {
       <a className="nav__brand" href="#hero" aria-label="Cliqover, back to the top">
         <span className="nav__logo-wrap">
           <img
-            className="nav__logo-layer nav__logo-wm nav__logo-wm--dark"
-            src="/images/logo/wordmark-dark.png"
-            alt="Cliqover"
-            width={1243}
-            height={283}
-          />
-          <img
-            className="nav__logo-layer nav__logo-wm nav__logo-wm--light"
-            src="/images/logo/wordmark-light.png"
-            alt=""
-            aria-hidden="true"
-            width={1243}
-            height={283}
-          />
-          <img
-            className="nav__logo-layer nav__logo-wm nav__logo-wm--red"
-            src="/images/logo/wordmark-red.png"
-            alt=""
-            aria-hidden="true"
-            width={1243}
-            height={283}
-          />
-          <img
-            className="nav__logo-layer nav__logo-ptr nav__logo-ptr--red"
-            src="/images/logo/pointer-red.png"
-            alt=""
-            aria-hidden="true"
-            width={1243}
-            height={283}
-          />
-          <img
-            className="nav__logo-layer nav__logo-ptr nav__logo-ptr--white"
-            src="/images/logo/pointer-white.png"
-            alt=""
-            aria-hidden="true"
-            width={1243}
-            height={283}
+            className="nav__logo-svg"
+            src="/images/logo/logo.svg"
+            alt="Cliqover Digital"
+            width={2401}
+            height={719}
           />
         </span>
       </a>{" "}

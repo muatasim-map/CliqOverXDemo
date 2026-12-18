@@ -471,20 +471,13 @@ export default function Intro() {
         <span className="intro__logo-wrap">
           <img
             ref={wmRef}
-            className="intro__logo-layer"
-            src="/images/logo/wordmark-red.png"
+            className="intro__logo-svg"
+            src="/images/logo/logo.svg"
             alt=""
-            width={1243}
-            height={283}
+            width={2401}
+            height={719}
           />
-          <img
-            ref={ptrRef}
-            className="intro__logo-layer"
-            src="/images/logo/pointer-white.png"
-            alt=""
-            width={1243}
-            height={283}
-          />
+          <span ref={ptrRef} style={{ display: 'none' }} aria-hidden="true" />
         </span>
       </div>
     </div>

@@ -17,10 +17,9 @@
 #footer .footer__col--brand { gap: 14px; }
 #footer .footer__brand-link { display: inline-flex; align-items: center; width: fit-content; text-decoration: none; }
 #footer .footer__brand-link:focus-visible { outline: 2px solid var(--color-3); outline-offset: 6px; border-radius: 4px; }
-#footer .footer__logo-wrap { position: relative; display: block; width: 148px; aspect-ratio: 1243 / 283; flex: none; }
-#footer .footer__logo-layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-#footer .footer__logo-ptr { transform-origin: 8% 55%; transition: transform .38s cubic-bezier(.16, .84, .24, 1); }
-@media (hover: hover) { #footer .footer__brand-link:hover .footer__logo-ptr { transform: translate(-2px, -2px) rotate(-5deg) scale(1.06); } }
+#footer .footer__logo-wrap { position: relative; display: block; width: 152px; aspect-ratio: 2401 / 719; flex: none; }
+#footer .footer__logo-svg { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1); pointer-events: none; transition: transform .35s cubic-bezier(.16, .84, .24, 1); }
+@media (hover: hover) { #footer .footer__brand-link:hover .footer__logo-svg { transform: scale(1.03); } }
 #footer .footer__tagline { color: var(--color-2); margin: 4px 0 0; }
 #footer .footer__location { color: var(--color-5); margin: 0; }
 #footer .footer__label { margin: 0 0 8px; color: var(--color-5); letter-spacing: 0.08em; text-transform: uppercase; }

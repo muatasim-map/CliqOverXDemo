@@ -95,19 +95,11 @@ export default function Footer() {
             <a href="#hero" onClick={handleBackToTop} className="footer__brand-link" aria-label="Cliqover, back to top">
               <span className="footer__logo-wrap">
                 <img
-                  className="footer__logo-layer footer__logo-wm"
-                  src="/images/logo/wordmark-dark.png"
-                  alt="Cliqover"
-                  width={1243}
-                  height={283}
-                />
-                <img
-                  className="footer__logo-layer footer__logo-ptr"
-                  src="/images/logo/pointer-red.png"
-                  alt=""
-                  aria-hidden="true"
-                  width={1243}
-                  height={283}
+                  className="footer__logo-svg"
+                  src="/images/logo/logo.svg"
+                  alt="Cliqover Digital"
+                  width={2401}
+                  height={719}
                 />
               </span>
             </a>

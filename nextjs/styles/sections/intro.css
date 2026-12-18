@@ -226,16 +226,16 @@
   #intro .intro__logo-wrap {
     position: relative;
     display: block;
-    width: clamp(190px, 26vw, 320px);
-    aspect-ratio: 1243 / 283;
+    width: clamp(200px, 26vw, 330px);
+    aspect-ratio: 2401 / 719;
   }
 
-  #intro .intro__logo-layer {
-    position: absolute;
-    inset: 0;
+  #intro .intro__logo-svg {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
+    filter: brightness(0) invert(1);
     pointer-events: none;
   }
 

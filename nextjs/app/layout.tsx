@@ -26,17 +26,38 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://cliqover.vercel.app'),
   title: "Cliqover — Independent Digital Agency",
   description: "We're Cliqover, an independent digital agency. We design, build and grow brands, websites and digital products that people love.",
   generator: "8B Templates",
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    apple: '/favicon-32x32.png',
+  },
   openGraph: {
     type: 'website',
     title: "Cliqover — Independent Digital Agency",
     description: "We're Cliqover, an independent digital agency. We design, build and grow brands, websites and digital products that people love.",
-    // Placeholder: put your own 1200x630 preview here (or add app/opengraph-image.png).
-    images: ["https://your-domain.example/preview.png"]
+    images: [
+      {
+        url: 'https://cliqover.vercel.app/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Cliqover Digital',
+      },
+    ],
   },
-  twitter: { card: "summary_large_image" }
+  twitter: {
+    card: "summary_large_image",
+    title: "Cliqover — Independent Digital Agency",
+    description: "We're Cliqover, an independent digital agency. We design, build and grow brands, websites and digital products that people love.",
+    images: ['https://cliqover.vercel.app/og-image.png'],
+  },
 };
 
 // Runs before the first paint, as in the HTML version: scroll motion is switched on only where the browser has
