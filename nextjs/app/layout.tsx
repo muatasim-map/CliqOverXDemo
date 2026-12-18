@@ -26,10 +26,12 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://cliqover.vercel.app'),
-  title: "Cliqover — Independent Digital Agency",
-  description: "We're Cliqover, an independent digital agency. We design, build and grow brands, websites and digital products that people love.",
-  generator: "8B Templates",
+  metadataBase: new URL('https://nextjs-flame-theta-78.vercel.app'),
+  title: 'Cliqover — Independent Digital Agency',
+  description: 'Built to be seen. Made to matter. We bring marketing, design, technology and AI together to grow businesses.',
+  alternates: {
+    canonical: 'https://nextjs-flame-theta-78.vercel.app/',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -37,15 +39,18 @@ export const metadata: Metadata = {
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
     ],
-    apple: '/favicon-32x32.png',
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
   },
   openGraph: {
     type: 'website',
-    title: "Cliqover — Independent Digital Agency",
-    description: "We're Cliqover, an independent digital agency. We design, build and grow brands, websites and digital products that people love.",
+    url: 'https://nextjs-flame-theta-78.vercel.app/',
+    siteName: 'Cliqover Digital',
+    title: 'Cliqover — Independent Digital Agency',
+    description: 'Built to be seen. Made to matter. We bring marketing, design, technology and AI together to grow businesses.',
     images: [
       {
-        url: 'https://cliqover.vercel.app/og-image.png',
+        url: 'https://nextjs-flame-theta-78.vercel.app/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Cliqover Digital',
@@ -53,10 +58,10 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Cliqover — Independent Digital Agency",
-    description: "We're Cliqover, an independent digital agency. We design, build and grow brands, websites and digital products that people love.",
-    images: ['https://cliqover.vercel.app/og-image.png'],
+    card: 'summary_large_image',
+    title: 'Cliqover — Independent Digital Agency',
+    description: 'Built to be seen. Made to matter. We bring marketing, design, technology and AI together to grow businesses.',
+    images: ['https://nextjs-flame-theta-78.vercel.app/og-image.png'],
   },
 };
 
