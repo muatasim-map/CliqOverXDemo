@@ -167,7 +167,7 @@ export default function Footer() {
           {/* Column 04 — Brand statement & magnetic Back to Top */}
           <div className="footer__col footer__col--statement">
             <p className="footer__statement">
-              Always thinking ahead<span className="m-dot" aria-hidden="true" />
+              Always thinking <em className="t-serif footer__serif">ahead</em><span className="m-dot" aria-hidden="true" />
             </p>
             <a
               ref={magneticRef}

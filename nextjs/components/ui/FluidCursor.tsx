@@ -18,7 +18,7 @@ const MONUMENTAL_SELECTOR = [
   '.footer__bye',
 ].join(',');
 
-const MAGNETIC_SELECTOR = '.m-btn, .m-btn-2, .nav__cta, .nav__brand';
+const MAGNETIC_SELECTOR = '.m-btn, .m-btn-2, .nav__cta, .nav__brand, .showreel__ctrl';
 const FORM_SELECTOR = 'input, textarea, select, [contenteditable="true"]';
 
 /**
@@ -85,78 +85,86 @@ export default function FluidCursor() {
     };
 
     const setMode = (nextMode: CursorMode, nextLabel = '') => {
-      if (nextMode === currentMode && nextLabel === currentLabel) return;
-      currentMode = nextMode;
-      currentLabel = nextLabel;
+      const cleanLabel = nextLabel.trim();
+      const resolvedMode: CursorMode =
+        nextMode === 'context' && !cleanLabel ? 'default' : nextMode;
 
-      core.setAttribute('data-mode', nextMode);
-      root.setAttribute('data-mode', nextMode);
+      if (resolvedMode === currentMode && cleanLabel === currentLabel) return;
+      currentMode = resolvedMode;
+      currentLabel = resolvedMode === 'context' ? cleanLabel : '';
 
-      if (nextMode === 'hidden') {
-        gsap.to(core, { opacity: 0, duration: 0.16, ease: 'power2.out', overwrite: 'auto' });
-        gsap.to(labelMask, { opacity: 0, duration: 0.12, overwrite: 'auto' });
+      core.setAttribute('data-mode', resolvedMode);
+      root.setAttribute('data-mode', resolvedMode);
+
+      gsap.killTweensOf([core, labelMask, labelEl]);
+
+      if (resolvedMode === 'hidden') {
+        gsap.to(core, { opacity: 0, duration: 0.16, ease: 'power2.out' });
+        gsap.set(labelMask, { opacity: 0 });
+        gsap.set(labelEl, { yPercent: 115 });
+        labelEl.textContent = '';
         return;
       }
 
-      if (nextMode === 'lens') {
+      if (resolvedMode === 'lens') {
+        gsap.set(labelMask, { opacity: 0 });
+        gsap.set(labelEl, { yPercent: 115 });
+        labelEl.textContent = '';
         gsap.to(core, {
           width: 88,
           height: 88,
           opacity: 1,
-          duration: 0.38,
+          duration: 0.36,
           ease: 'power3.out',
-          overwrite: 'auto',
         });
-        gsap.to(labelMask, { opacity: 0, duration: 0.12, overwrite: 'auto' });
-        gsap.to(labelEl, { yPercent: 115, duration: 0.15, overwrite: 'auto' });
         return;
       }
 
-      if (nextMode === 'context' && nextLabel) {
-        labelEl.textContent = nextLabel;
-        const targetWidth = Math.max(76, nextLabel.length * 8.2 + 34);
+      if (resolvedMode === 'context' && currentLabel) {
+        labelEl.textContent = currentLabel;
+        const measuredWidth = Math.ceil(labelEl.getBoundingClientRect().width) + 28;
+        const targetWidth = Math.max(76, measuredWidth, currentLabel.length * 8.4 + 34);
         gsap.to(core, {
           width: targetWidth,
           height: 34,
           opacity: 1,
-          duration: 0.36,
-          ease: 'back.out(1.35)',
-          overwrite: 'auto',
+          duration: 0.34,
+          ease: 'back.out(1.28)',
         });
-        gsap.to(labelMask, { opacity: 1, duration: 0.2, delay: 0.05, overwrite: 'auto' });
+        gsap.to(labelMask, { opacity: 1, duration: 0.18, delay: 0.04, ease: 'power2.out' });
         gsap.fromTo(
           labelEl,
           { yPercent: 115 },
-          { yPercent: 0, duration: 0.3, delay: 0.04, ease: 'power3.out', overwrite: 'auto' }
+          { yPercent: 0, duration: 0.28, delay: 0.03, ease: 'power3.out' }
         );
         return;
       }
 
-      if (nextMode === 'magnetic') {
+      if (resolvedMode === 'magnetic') {
+        gsap.set(labelMask, { opacity: 0 });
+        gsap.set(labelEl, { yPercent: 115 });
+        labelEl.textContent = '';
         gsap.to(core, {
           width: 11,
           height: 11,
           opacity: 1,
-          duration: 0.28,
+          duration: 0.26,
           ease: 'power2.out',
-          overwrite: 'auto',
         });
-        gsap.to(labelMask, { opacity: 0, duration: 0.12, overwrite: 'auto' });
-        gsap.to(labelEl, { yPercent: 115, duration: 0.15, overwrite: 'auto' });
         return;
       }
 
-      // Default 7px living dot
+      // Default 7px living dot (clear label text immediately so an empty pill never flashes)
+      gsap.set(labelMask, { opacity: 0 });
+      gsap.set(labelEl, { yPercent: 115 });
+      labelEl.textContent = '';
       gsap.to(core, {
         width: 7,
         height: 7,
         opacity: hasMoved ? 1 : 0,
-        duration: 0.32,
+        duration: 0.28,
         ease: 'power3.out',
-        overwrite: 'auto',
       });
-      gsap.to(labelMask, { opacity: 0, duration: 0.12, overwrite: 'auto' });
-      gsap.to(labelEl, { yPercent: 115, duration: 0.15, overwrite: 'auto' });
     };
 
     const resolveTarget = (target: EventTarget | null) => {
@@ -167,11 +175,13 @@ export default function FluidCursor() {
         return;
       }
 
-      // Adaptive contrast on red #contact section (unless inside white surface form)
+      // Adaptive contrast on red #contact, crimson buttons, back-to-top circle, and red periods
       const inContact = Boolean(target.closest('#contact'));
       const inSurface = Boolean(target.closest('.m-surface'));
-      const onRedBtn = Boolean(target.closest('.m-btn'));
-      applyContrast((inContact && !inSurface) || onRedBtn ? 'white' : 'red');
+      const onRedSurface = Boolean(
+        target.closest('.m-btn, .footer__backtop, .showreel__ctrl[data-active="true"], .footer__aperture, .hero__aperture')
+      );
+      applyContrast((inContact && !inSurface) || onRedSurface ? 'white' : 'red');
 
       // Preserve native form controls
       if (target.closest(FORM_SELECTOR)) {
@@ -180,7 +190,7 @@ export default function FluidCursor() {
         return;
       }
 
-      // Contextual morphing targets (real actions only)
+      // Contextual morphing targets (genuine actions & destinations only)
       const backTopEl = target.closest('.footer__top, .footer__backtop');
       if (backTopEl) {
         magneticTarget = backTopEl instanceof HTMLElement ? backTopEl : null;
@@ -207,19 +217,19 @@ export default function FluidCursor() {
         return;
       }
 
-      if (target.closest('[data-cursor="drag"]')) {
+      if (target.closest('[data-cursor="start-project"], #statement .statement__index a[href="#contact"]')) {
         magneticTarget = null;
-        setMode('context', 'Drag');
+        setMode('context', 'Start a Project');
         return;
       }
 
-      if (target.closest('#work .case, [data-cursor="view-project"]')) {
+      if (target.closest('#work .case__link, [data-cursor="view-project"]')) {
         magneticTarget = null;
         setMode('context', 'View Project');
         return;
       }
 
-      if (target.closest('#capabilities .service, #again .partner__card, .hero__link')) {
+      if (target.closest('.hero__link, #statement .statement__index a')) {
         magneticTarget = null;
         setMode('context', 'Explore');
         return;
@@ -232,7 +242,7 @@ export default function FluidCursor() {
         return;
       }
 
-      // Designated CTAs -> Magnetic Fusion
+      // Designated CTAs & playback icons -> Magnetic Fusion
       const magEl = target.closest<HTMLElement>(MAGNETIC_SELECTOR);
       if (magEl) {
         magneticTarget = magEl;
@@ -244,10 +254,14 @@ export default function FluidCursor() {
       setMode('default');
     };
 
+    let cachedMagneticNodes = Array.from(document.querySelectorAll<HTMLElement>(MAGNETIC_SELECTOR));
+    const refreshMagneticNodes = () => {
+      cachedMagneticNodes = Array.from(document.querySelectorAll<HTMLElement>(MAGNETIC_SELECTOR));
+    };
+
     const findNearbyMagnetic = (x: number, y: number): HTMLElement | null => {
-      const candidates = document.querySelectorAll<HTMLElement>(MAGNETIC_SELECTOR);
       const halo = 38;
-      for (const el of candidates) {
+      for (const el of cachedMagneticNodes) {
         const r = el.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) continue;
         if (x >= r.left - halo && x <= r.right + halo && y >= r.top - halo && y <= r.bottom + halo) {
@@ -312,8 +326,13 @@ export default function FluidCursor() {
       gsap.to(bridge, { opacity: 0, duration: 0.15 });
     };
 
+    let settled = false;
+    let bridgeVisible = false;
+
     // Frame-rate-independent ticker for liquid inertia, velocity stretch & metaball bridge
     const tick = (_time: number, deltaMs: number) => {
+      if (!hasMoved) return;
+
       const dt = Math.min(deltaMs, 48) / 1000;
       const follow = 1 - Math.exp(-22 * dt);
 
@@ -325,6 +344,14 @@ export default function FluidCursor() {
       const vx = posX - prevX;
       const vy = posY - prevY;
       const speed = Math.hypot(vx, vy);
+      const distToTarget = Math.hypot(mouseX - posX, mouseY - posY);
+
+      if (distToTarget < 0.05 && speed < 0.02 && !isPressed && currentMode !== 'magnetic') {
+        if (settled) return;
+        settled = true;
+      } else {
+        settled = false;
+      }
 
       // Apply organic directional stretch only when dot/magnetic (never distort text pill or lens)
       if (!isPressed) {
@@ -378,17 +405,21 @@ export default function FluidCursor() {
             `M ${p1x.toFixed(1)} ${p1y.toFixed(1)} Q ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${p2x.toFixed(1)} ${p2y.toFixed(1)} L ${p3x.toFixed(1)} ${p3y.toFixed(1)} Q ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p4x.toFixed(1)} ${p4y.toFixed(1)} Z`
           );
           bridge.style.opacity = String(Math.max(0, 1 - dist / 56));
-        } else {
+          bridgeVisible = true;
+        } else if (bridgeVisible) {
           bridge.style.opacity = '0';
+          bridgeVisible = false;
         }
-      } else {
+      } else if (bridgeVisible) {
         bridge.style.opacity = '0';
+        bridgeVisible = false;
       }
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('pointerup', onPointerUp, { passive: true });
+    window.addEventListener('resize', refreshMagneticNodes, { passive: true });
     document.addEventListener('mouseleave', onMouseLeave);
     gsap.ticker.add(tick);
 
@@ -396,6 +427,7 @@ export default function FluidCursor() {
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('resize', refreshMagneticNodes);
       document.removeEventListener('mouseleave', onMouseLeave);
       gsap.ticker.remove(tick);
     };

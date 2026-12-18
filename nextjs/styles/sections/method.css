@@ -1,7 +1,7 @@
 /* section:method (S07): Editorial Orbit — Swiss editorial radial process */
 @layer template.sections {
 #method { position: relative; background: var(--color-2); color: var(--color-1); overflow: clip; }
-#method .method__pin { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(16px, 3vw, 48px); min-height: 100svh; padding: clamp(76px, 9.5svh, 112px) var(--space-1) clamp(24px, 4.5svh, 64px); }
+#method .method__pin { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(16px, 3vw, 48px); min-height: 100svh; padding: clamp(88px, 10svh, 112px) var(--space-1) clamp(32px, 5svh, 56px); }
 
 /* Far-left vertical heading */
 #method .method__rail { display: flex; align-items: center; justify-content: center; overflow: hidden; align-self: stretch; }
@@ -14,36 +14,40 @@
 
 /* Left: Radial orbit circle */
 #method .method__orbit-wrap { display: grid; place-items: center; }
-#method .method__ring { position: relative; width: min(74vw, 44svh); aspect-ratio: 1; }
+#method .method__ring { position: relative; width: min(76vw, 48svh); aspect-ratio: 1; }
 #method .method__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; rotate: -90deg; }
-#method .method__track { fill: none; stroke: color-mix(in srgb, var(--color-1) 14%, transparent); stroke-width: 1.5; }
-#method .method__arc { fill: none; stroke: var(--color-3); stroke-width: 5; stroke-linecap: round; }
-#method .method__station { position: absolute; left: calc(50% + 42.5% * var(--x)); top: calc(50% + 42.5% * var(--y)); width: 8.5%; height: 8.5%; margin: -4.25% 0 0 -4.25%; border-radius: var(--radius-2); background: var(--color-3); opacity: 0.28; transform: scale(0.55); will-change: transform, opacity; }
+#method .method__track-inner { fill: none; stroke: color-mix(in srgb, var(--color-1) 9%, transparent); stroke-width: 1; }
+#method .method__track { fill: none; stroke: color-mix(in srgb, var(--color-1) 28%, transparent); stroke-width: 2; }
+#method .method__arc { fill: none; stroke: var(--color-3); stroke-width: 5.5; stroke-linecap: round; }
+#method .method__station { position: absolute; left: calc(50% + 42.5% * var(--x)); top: calc(50% + 42.5% * var(--y)); width: 8.5%; height: 8.5%; margin: -4.25% 0 0 -4.25%; border-radius: var(--radius-2); background: var(--color-3); box-shadow: 0 0 0 3px var(--color-2); opacity: 0.42; transform: scale(0.68); will-change: transform, opacity; }
 #method .method__arm { position: absolute; inset: 7.5%; will-change: transform; }
 #method .method__runner { position: absolute; left: 50%; top: 0; width: 14%; height: 14%; margin: -7% 0 0 -7%; border: 3px solid var(--color-3); border-radius: var(--radius-2); background: var(--color-2); }
 
 /* Inside the circle: oversized contour number + THE CLIQOVER METHOD label stacked cleanly */
 #method .method__core { position: absolute; inset: 14%; display: grid; align-content: center; justify-items: center; gap: clamp(6px, 1.2vh, 12px); text-align: center; pointer-events: none; }
-#method .method__num-mask { position: relative; overflow: hidden; height: clamp(82px, 14vw, 154px); width: 100%; display: grid; place-items: center; }
-#method .method__num { position: absolute; font-family: var(--font-1); font-size: clamp(76px, 13vw, 148px); font-weight: 800; line-height: 0.9; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.25px color-mix(in srgb, var(--color-1) 20%, transparent); user-select: none; will-change: transform, opacity; }
-#method .method__core-label { position: relative; z-index: 1; font-family: var(--font-2); font-size: clamp(8.5px, 2.2vw, 11px); font-weight: 600; line-height: 1.2; letter-spacing: clamp(0.1em, 0.4vw, 0.18em); text-transform: uppercase; color: var(--color-6); }
+#method .method__num-mask { position: relative; overflow: hidden; height: clamp(92px, 16vw, 180px); width: 100%; display: grid; place-items: center; }
+#method .method__num { position: relative; display: inline-grid; place-items: center; font-family: var(--font-1); font-size: clamp(86px, 15vw, 174px); font-weight: 800; line-height: 0.9; letter-spacing: -0.06em; user-select: none; will-change: transform, opacity; }
+#method .method__num-outline { color: transparent; -webkit-text-stroke: 1.75px color-mix(in srgb, var(--color-1) 42%, transparent); }
+#method .method__num-fill { position: absolute; inset: 0; color: var(--color-1); clip-path: inset(0% 0% 0% 0%); will-change: clip-path, opacity; }
+#method .method__core-label { position: relative; z-index: 1; font-family: var(--font-2); font-size: clamp(9px, 2.2vw, 11.5px); font-weight: 600; line-height: 1.2; letter-spacing: clamp(0.1em, 0.4vw, 0.18em); text-transform: uppercase; color: var(--color-6); }
 
 /* Right: Active stage panel (only active stage visible, vertically centered) */
 #method .method__panel { position: relative; display: grid; align-items: center; min-height: clamp(200px, 28svh, 300px); }
 #method .method__stage-item { grid-area: 1 / 1; display: grid; gap: clamp(14px, 2vh, 22px); max-width: 34rem; }
 #method .method__stage-item[aria-hidden="true"] { pointer-events: none; visibility: hidden; }
-#method .method__counter { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-2); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: var(--color-6); }
+#method .method__counter { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-2); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; color: var(--color-6); }
 #method .method__counter strong { color: var(--color-3); font-weight: 700; }
+#method .method__discipline { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--color-1) 52%, transparent); }
 #method .method__heading-mask { overflow: hidden; padding-bottom: clamp(16px, 2vw, 28px); margin-bottom: calc(-1 * clamp(16px, 2vw, 28px)); }
-#method .method__heading { display: inline-block; margin: 0; font-family: var(--font-1); font-size: clamp(50px, 7.6vw, 128px); font-weight: 800; line-height: 0.88; letter-spacing: -0.055em; transform-origin: 0 100%; will-change: transform, opacity; }
-#method .method__desc { max-width: 31rem; color: var(--color-6); margin: 0; will-change: transform, opacity; }
+#method .method__heading { display: inline-block; margin: 0; font-family: var(--font-1); font-size: clamp(54px, 8vw, 134px); font-weight: 800; line-height: 0.88; letter-spacing: -0.055em; transform-origin: 0 100%; will-change: transform, opacity; }
+#method .method__desc { max-width: 31rem; color: color-mix(in srgb, var(--color-1) 76%, transparent); font-size: clamp(19px, 1.85vw, 26px); line-height: 1.32; margin: 0; will-change: transform, opacity; }
 
 @media (min-width: 900px) {
   #method .method__pin { gap: clamp(24px, 3.5vw, 56px); }
-  #method .method__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); }
-  #method .method__ring { width: min(100%, 54svh); }
-  #method .method__num-mask { height: clamp(110px, 16svh, 176px); }
-  #method .method__num { font-size: clamp(100px, 15svh, 166px); }
+  #method .method__grid { grid-template-columns: minmax(0, 5.4fr) minmax(0, 5.6fr); gap: clamp(32px, 5vw, 80px); }
+  #method .method__ring { width: min(100%, 66svh, 596px); }
+  #method .method__num-mask { height: clamp(130px, 20svh, 214px); }
+  #method .method__num { font-size: clamp(120px, 18.5svh, 204px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -26,21 +26,29 @@ const SECTION_THEME: Record<string, LogoTheme> = {
 export default function Navigation() {
   const headerRef = useRef<HTMLElement>(null);
   const [logoTheme, setLogoTheme] = useState<LogoTheme>('dark');
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useGSAP(
     () => {
       if (typeof window === 'undefined') return;
 
-      const probeY = 44;
+      const probeY = 38;
       const sections = Array.from(
         document.querySelectorAll<HTMLElement>('main [data-8b-section], footer[data-8b-section]')
       );
       const showreelWash = document.querySelector<HTMLElement>('#showreel .showreel__wash');
       let currentTheme: LogoTheme = 'dark';
+      let currentScrolled = false;
       let rafId = 0;
 
       const syncAtProbe = () => {
         rafId = 0;
+        const scrolledNow = window.scrollY > 36;
+        if (scrolledNow !== currentScrolled) {
+          currentScrolled = scrolledNow;
+          setIsScrolled(scrolledNow);
+        }
+
         let nextTheme: LogoTheme = currentTheme;
 
         for (const section of sections) {
@@ -74,7 +82,6 @@ export default function Navigation() {
       window.addEventListener('resize', scheduleSync, { passive: true });
       ScrollTrigger.addEventListener('refresh', scheduleSync);
       ScrollTrigger.addEventListener('scrollEnd', scheduleSync);
-      gsap.ticker.add(syncAtProbe);
 
       return () => {
         if (rafId) cancelAnimationFrame(rafId);
@@ -82,7 +89,6 @@ export default function Navigation() {
         window.removeEventListener('resize', scheduleSync);
         ScrollTrigger.removeEventListener('refresh', scheduleSync);
         ScrollTrigger.removeEventListener('scrollEnd', scheduleSync);
-        gsap.ticker.remove(syncAtProbe);
       };
     },
     { scope: headerRef }
@@ -95,6 +101,7 @@ export default function Navigation() {
       className="nav"
       data-8b-section="navigation"
       data-logo-theme={logoTheme}
+      data-scrolled={isScrolled ? 'true' : 'false'}
     >
       <a className="nav__brand" href="#hero" aria-label="Cliqover, back to the top">
         <span className="nav__logo-wrap">

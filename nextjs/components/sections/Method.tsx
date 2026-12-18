@@ -9,6 +9,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 interface ProcessStage {
   num: string;
+  discipline: string;
   name: string;
   description: string;
   x: string;
@@ -18,6 +19,7 @@ interface ProcessStage {
 const STAGES: ProcessStage[] = [
   {
     num: '01',
+    discipline: 'RESEARCH & STRATEGY',
     name: 'Discover',
     description:
       'Understand your business, your audience and the challenge before we create.',
@@ -26,6 +28,7 @@ const STAGES: ProcessStage[] = [
   },
   {
     num: '02',
+    discipline: 'BRAND & INTERFACE',
     name: 'Design',
     description:
       'Shape the strategy, identity and digital experience around your goals.',
@@ -34,6 +37,7 @@ const STAGES: ProcessStage[] = [
   },
   {
     num: '03',
+    discipline: 'CODE & MOTION',
     name: 'Build',
     description:
       'Bring ideas to life through creativity, code, content and technology.',
@@ -42,6 +46,7 @@ const STAGES: ProcessStage[] = [
   },
   {
     num: '04',
+    discipline: 'LAUNCH & SCALE',
     name: 'Grow',
     description:
       'Launch, measure, refine and turn good work into lasting growth.',
@@ -58,6 +63,7 @@ export default function Method() {
   const arcRef = useRef<SVGCircleElement>(null);
   const armRef = useRef<HTMLSpanElement>(null);
   const numRef = useRef<HTMLSpanElement>(null);
+  const numFillRef = useRef<HTMLSpanElement>(null);
   const stageRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -100,8 +106,8 @@ export default function Method() {
       gsap.set(arm, { rotation: 0 });
       stations.forEach((st, idx) => {
         gsap.set(st, {
-          scale: idx === 0 ? 1 : 0.55,
-          opacity: idx === 0 ? 1 : 0.28,
+          scale: idx === 0 ? 1.05 : 0.68,
+          opacity: idx === 0 ? 1 : 0.42,
         });
       });
 
@@ -130,12 +136,19 @@ export default function Method() {
         const nextEl = stageRefs.current[nextIdx];
         const travel = dir >= 0 ? 1 : -1;
 
-        // Animate inside-circle contour number
+        // Animate inside-circle contour number + outline-to-solid fill reveal
         if (numRef.current) {
           gsap.fromTo(
             numRef.current,
             { yPercent: travel * 55, opacity: 0, scaleY: 1.08 },
             { yPercent: 0, opacity: 1, scaleY: 1, duration: 0.45, ease: 'power3.out', overwrite: 'auto' }
+          );
+        }
+        if (numFillRef.current) {
+          gsap.fromTo(
+            numFillRef.current,
+            { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.12 },
+            { clipPath: 'inset(0% 0% 0% 0%)', opacity: 0.92, duration: 0.58, delay: 0.08, ease: 'power3.out', overwrite: 'auto' }
           );
         }
 
@@ -234,6 +247,7 @@ export default function Method() {
           <div className="method__orbit-wrap">
             <div className="method__ring">
               <svg className="method__svg" viewBox="0 0 400 400" aria-hidden="true">
+                <circle className="method__track-inner" cx="200" cy="200" r="142" />
                 <circle className="method__track" cx="200" cy="200" r="170" />
                 <circle
                   ref={arcRef}
@@ -263,7 +277,10 @@ export default function Method() {
               <div className="method__core" aria-hidden="true">
                 <div className="method__num-mask">
                   <span ref={numRef} className="method__num">
-                    {activeStage.num}
+                    <span className="method__num-outline">{activeStage.num}</span>
+                    <span ref={numFillRef} className="method__num-fill" aria-hidden="true">
+                      {activeStage.num}
+                    </span>
                   </span>
                 </div>
                 <span className="method__core-label">THE CLIQOVER METHOD</span>
@@ -284,7 +301,7 @@ export default function Method() {
                   aria-hidden={!isActive}
                 >
                   <span className="method__counter">
-                    <strong>{stage.num}</strong> / 04
+                    <strong>{stage.num}</strong> / 04 <span className="method__discipline">· {stage.discipline}</span>
                   </span>
                   <div className="method__heading-mask">
                     <h3 className="method__heading">

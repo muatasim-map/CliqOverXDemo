@@ -86,7 +86,6 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
-  transform: translateY(115%);
   will-change: transform, opacity;
 }
 

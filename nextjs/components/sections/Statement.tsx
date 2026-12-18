@@ -2,7 +2,6 @@ const STATEMENT_LINKS = [
   { href: '#capabilities', label: 'Our services' },
   { href: '#work', label: 'Selected work' },
   { href: '#method', label: 'How we work' },
-  { href: '#studio', label: 'About us' },
   { href: '#contact', label: 'Start a project' },
 ];
 
@@ -12,7 +11,7 @@ export default function Statement() {
     <section id="statement" data-8b-section="statement" aria-labelledby="statement-title">
       <h2 className="m-text-3 statement__title" id="statement-title">
         <span className="statement__line">Built to be seen.</span>
-        <span className="statement__line">Made to&nbsp;matter<span className="m-dot statement__dot" aria-hidden="true" /></span>
+        <span className="statement__line">Made to <em className="t-serif statement__serif">matter</em><span className="m-dot statement__dot" aria-hidden="true" /></span>
       </h2>
       <div className="statement__body">
         <p className="m-text-5 statement__lead" data-8b-motion="ink" data-8b-split="words">We bring marketing, design and technology together. From building brands and digital products to automating businesses and reaching the right audiences, we make the things people come back&nbsp;to.</p>

@@ -1,4 +1,5 @@
 import A from '@/components/sections/A';
+import Intro from '@/components/sections/Intro';
 import Navigation from '@/components/sections/Navigation';
 import Hero from '@/components/sections/Hero';
 import Statement from '@/components/sections/Statement';
@@ -16,6 +17,7 @@ export default function Page() {
   return (
     <>
       <A />
+      <Intro />
       <Navigation />
       <main id="main">
         <Hero />

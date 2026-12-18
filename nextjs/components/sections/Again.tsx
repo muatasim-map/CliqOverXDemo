@@ -13,7 +13,9 @@ export interface CampaignPoster {
   client: string;
   category: string;
   delivered: string;
-  purpose: string;
+  purposeLead: string;
+  purposeAccent: string;
+  purposeTail?: string;
   src: string;
   url?: string;
   cursorMode?: 'view-case-study' | 'explore-project';
@@ -28,7 +30,8 @@ const POSTERS: CampaignPoster[] = [
     client: 'Blind Buy',
     category: 'Creative Brand Experience',
     delivered: 'Created a distinctive digital experience.',
-    purpose: 'To stand out.',
+    purposeLead: 'To stand',
+    purposeAccent: 'out.',
     src: '/images/case-studies/blind-buy.webp',
     url: 'https://blind-buy-landingpage.vercel.app/',
     cursorMode: 'explore-project',
@@ -40,7 +43,8 @@ const POSTERS: CampaignPoster[] = [
     client: 'Salama Radiator',
     category: 'Google Ads & B2B Acquisition',
     delivered: 'Refined their Google Ads strategy.',
-    purpose: 'To make every ad count.',
+    purposeLead: 'To make every ad',
+    purposeAccent: 'count.',
     src: '/images/case-studies/salama-radiator.webp',
     ambientRgb: [215, 38, 42],
   },
@@ -50,7 +54,8 @@ const POSTERS: CampaignPoster[] = [
     client: 'PreciSign',
     category: 'Business Process Automation',
     delivered: 'Built a digital approval system.',
-    purpose: 'To work smarter.',
+    purposeLead: 'To work',
+    purposeAccent: 'smarter.',
     src: '/images/case-studies/precisign.webp',
     url: 'https://precisign-showcase.vercel.app/',
     cursorMode: 'explore-project',
@@ -62,7 +67,8 @@ const POSTERS: CampaignPoster[] = [
     client: 'Shopelegancia',
     category: 'E-commerce Performance Marketing',
     delivered: 'Developed a performance marketing strategy.',
-    purpose: 'To turn browsers into buyers.',
+    purposeLead: 'To turn browsers into',
+    purposeAccent: 'buyers.',
     src: '/images/case-studies/shopelegancia.webp',
     ambientRgb: [159, 18, 57],
   },
@@ -72,7 +78,9 @@ const POSTERS: CampaignPoster[] = [
     client: 'Glowing Girl Spa',
     category: 'Instagram Lead Generation',
     delivered: 'Created targeted Instagram campaigns.',
-    purpose: 'To attract the right customers.',
+    purposeLead: 'To attract the',
+    purposeAccent: 'right',
+    purposeTail: 'customers.',
     src: '/images/case-studies/glowing-girl-spa.webp',
     ambientRgb: [232, 84, 128],
   },
@@ -82,7 +90,8 @@ const POSTERS: CampaignPoster[] = [
     client: 'Azmeel Travels',
     category: 'Destination-led Digital Experiences',
     delivered: 'Designed an immersive travel website.',
-    purpose: 'To turn discovery into demand.',
+    purposeLead: 'To turn discovery into',
+    purposeAccent: 'demand.',
     src: '/images/case-studies/azmeel-travels.webp',
     url: 'https://azmeel-demowebsite.vercel.app/',
     cursorMode: 'explore-project',
@@ -94,7 +103,8 @@ const POSTERS: CampaignPoster[] = [
     client: 'Arkan',
     category: 'B2B Digital Positioning',
     delivered: 'Designed a modern industrial website.',
-    purpose: 'To build digital credibility.',
+    purposeLead: 'To build digital',
+    purposeAccent: 'credibility.',
     src: '/images/case-studies/arkan.webp',
     url: 'https://arkandemo.vercel.app/',
     cursorMode: 'explore-project',
@@ -106,7 +116,8 @@ const POSTERS: CampaignPoster[] = [
     client: 'Kinzaad',
     category: 'B2B Lead Generation',
     delivered: 'Developed a B2B acquisition strategy.',
-    purpose: 'To unlock new opportunities.',
+    purposeLead: 'To unlock new',
+    purposeAccent: 'opportunities.',
     src: '/images/case-studies/kinzaad.webp',
     ambientRgb: [218, 172, 62],
   },
@@ -116,7 +127,8 @@ const POSTERS: CampaignPoster[] = [
     client: 'District 1',
     category: 'Digital Product Strategy',
     delivered: 'Designed a multi-sport booking app.',
-    purpose: 'To simplify every booking.',
+    purposeLead: 'To simplify every',
+    purposeAccent: 'booking.',
     src: '/images/case-studies/district-1.webp',
     url: 'https://district1-demo1.vercel.app/',
     cursorMode: 'explore-project',
@@ -128,7 +140,8 @@ const POSTERS: CampaignPoster[] = [
     client: 'Sehri Finder',
     category: 'SEO & GEO',
     delivered: 'Optimized their search visibility.',
-    purpose: 'To get discovered.',
+    purposeLead: 'To get',
+    purposeAccent: 'discovered.',
     src: '/images/case-studies/sehri-finder.webp',
     url: 'https://www.sehrifinder.com/',
     cursorMode: 'view-case-study',
@@ -185,8 +198,9 @@ export default function Again() {
       };
 
       const renderFromProgress = (rawProgress: number, dir: number) => {
-        const orbitT = Math.max(0, Math.min(1, (rawProgress - 0.03) / 0.87));
-        const exitT = rawProgress > 0.9 ? (rawProgress - 0.9) / 0.1 : 0;
+        // Hold final card cleanly through 0.90..0.96, gentle depth settle only in final 4%
+        const orbitT = Math.max(0, Math.min(1, (rawProgress - 0.02) / 0.88));
+        const exitT = rawProgress > 0.96 ? (rawProgress - 0.96) / 0.04 : 0;
         const focus = orbitT * (total - 1);
 
         fill.style.transform = `scaleX(${Math.max(0.06, Math.min(1, 0.06 + orbitT * 0.94)).toFixed(4)})`;
@@ -200,7 +214,7 @@ export default function Again() {
         const g = Math.round(c0[1] + (c1[1] - c0[1]) * frac);
         const b = Math.round(c0[2] + (c1[2] - c0[2]) * frac);
         ambient.style.setProperty('--gw-amb-rgb', `${r}, ${g}, ${b}`);
-        ambient.style.opacity = String((1 - exitT * 0.75).toFixed(3));
+        ambient.style.opacity = String((1 - exitT * 0.35).toFixed(3));
 
         const nextHero = Math.round(focus);
         if (nextHero !== heroIndexRef.current) {
@@ -221,26 +235,37 @@ export default function Again() {
           const d = i - focus;
           const absD = Math.abs(d);
 
+          if (absD > 2.4) {
+            if (orbitEl.style.visibility !== 'hidden') {
+              orbitEl.style.opacity = '0';
+              orbitEl.style.visibility = 'hidden';
+              orbitEl.style.pointerEvents = 'none';
+              orbitEl.style.willChange = 'auto';
+            }
+            continue;
+          }
+
           const asymX = d > 0 ? d * 10 : d * 4;
           const x = Math.sign(d) * Math.pow(absD, 0.88) * spreadX + asymX;
-          const y = absD * 76 + (d > 0 ? -absD * 6 : absD * 10) + exitT * 40;
-          const z = -(absD * 180 - Math.max(0, absD - 1) * 10) - exitT * 260;
+          const y = absD * 72 + (d > 0 ? -absD * 5 : absD * 9) + exitT * 18;
+          const z = -(absD * 180 - Math.max(0, absD - 1) * 10) - exitT * 90;
           const scale = Math.max(
             0.52,
-            (1 - absD * 0.18 - Math.max(0, absD - 1) * 0.04) * (1 - exitT * 0.18)
+            (1 - absD * 0.18 - Math.max(0, absD - 1) * 0.04) * (1 - exitT * 0.06)
           );
 
           const rotZ = Math.max(-44, Math.min(44, d * 20));
           const rotY = Math.max(-28, Math.min(28, -d * 12.5));
           const brightness = Math.max(0.52, 1 - absD * 0.18 - Math.max(0, absD - 1) * 0.04);
 
-          const visAlpha = absD > 2.38 ? 0 : absD > 1.85 ? 1 - (absD - 1.85) / 0.53 : 1;
-          const opacity = Math.max(0, visAlpha * (1 - exitT * 0.85));
+          const visAlpha = absD > 1.85 ? 1 - (absD - 1.85) / 0.55 : 1;
+          const opacity = Math.max(0, visAlpha * (1 - exitT * 0.22));
 
           orbitEl.style.zIndex = String(Math.round(100 - absD * 30));
           orbitEl.style.opacity = opacity.toFixed(3);
           orbitEl.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
-          orbitEl.style.pointerEvents = absD < 0.45 && exitT < 0.35 ? 'auto' : 'none';
+          orbitEl.style.willChange = opacity <= 0.01 ? 'auto' : 'transform, opacity';
+          orbitEl.style.pointerEvents = absD < 0.45 && exitT < 0.5 ? 'auto' : 'none';
           orbitEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) scale(${scale.toFixed(4)})`;
 
           perspEl.style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`;
@@ -262,9 +287,10 @@ export default function Again() {
           trigger: section,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.35,
+          scrub: 0.2,
           invalidateOnRefresh: true,
-          onUpdate: (self) => renderFromProgress(driver.progress, self.direction),
+          onUpdate: (self) => renderFromProgress(self.progress, self.direction),
+          onRefresh: (self) => renderFromProgress(self.progress, self.direction),
         },
       });
     },
@@ -316,9 +342,11 @@ export default function Again() {
                 {activePoster.delivered}
               </p>
             </div>
-            <div className="gw__story-mask">
+            <div className="gw__story-mask gw__story-mask--benefit">
               <p ref={line2Ref} className="gw__story-line2">
-                {activePoster.purpose}
+                {activePoster.purposeLead}{' '}
+                <em className="t-serif gw__story-accent">{activePoster.purposeAccent}</em>
+                {activePoster.purposeTail ? ` ${activePoster.purposeTail}` : null}
               </p>
             </div>
           </div>

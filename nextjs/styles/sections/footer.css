@@ -1,6 +1,6 @@
 /* section:footer (S09): monumental "Over." + 4-column editorial utility footer */
 @layer template.sections {
-#footer { --ap: min(34vw, 46svh); position: relative; padding: clamp(80px, 12vh, 140px) var(--space-1) 28px; background: var(--color-1); color: var(--color-2); overflow: clip; }
+#footer { --ap: min(34vw, 46svh); position: relative; padding: clamp(104px, 13.5vh, 152px) var(--space-1) 28px; background: var(--color-1); color: var(--color-2); overflow: clip; }
 #footer .footer__bye { position: relative; padding-top: var(--ap); white-space: nowrap; font-size: min(36vw, 40svh); letter-spacing: -0.055em; }
 #footer .footer__word { display: inline-block; }
 #footer .footer__period { position: relative; display: inline-block; width: 0.19em; height: 0.19em; margin-left: 0.035em; vertical-align: baseline; }

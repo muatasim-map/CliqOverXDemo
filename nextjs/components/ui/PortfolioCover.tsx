@@ -1,17 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { PortfolioSlug } from '@/lib/portfolio-projects';
 
 export default function PortfolioCover({ slug }: { slug: PortfolioSlug }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [hasMounted, setHasMounted] = useState(false);
-
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
+  const [previewActive, setPreviewActive] = useState(false);
 
   const playPreview = () => {
+    if (!previewActive) setPreviewActive(true);
     const v = videoRef.current;
     if (!v) return;
     v.currentTime = 0;
@@ -29,13 +26,13 @@ export default function PortfolioCover({ slug }: { slug: PortfolioSlug }) {
       <div className="pcover pcover--district1" onMouseEnter={playPreview} onMouseLeave={pausePreview}>
         <div className="p1__grid" />
         <div className="pcover__layer p1__arena">
-          <img src="/images/portfolio-lab/district1/desktop-home.png" alt="District 1 stadium hero" loading="lazy" />
+          <img src="/images/portfolio-lab/district1/desktop-home.png" alt="District 1 stadium hero" loading="lazy" decoding="async" />
         </div>
         <div className="pcover__layer pcover__phone p1__phone">
           <div className="pcover__phone-screen">
-            <img src="/images/portfolio-lab/district1/mobile-court.png" alt="District 1 court map UI" loading="lazy" />
-            {hasMounted && (
-              <video ref={videoRef} className="pcover__video" src="/images/portfolio-lab/district1/preview.mp4" muted loop playsInline preload="metadata" />
+            <img src="/images/portfolio-lab/district1/mobile-court.png" alt="District 1 court map UI" loading="lazy" decoding="async" />
+            {previewActive && (
+              <video ref={videoRef} className="pcover__video" src="/images/portfolio-lab/district1/preview.mp4" autoPlay muted loop playsInline preload="none" />
             )}
           </div>
         </div>
@@ -48,13 +45,13 @@ export default function PortfolioCover({ slug }: { slug: PortfolioSlug }) {
       <div className="pcover pcover--arkan" onMouseEnter={playPreview} onMouseLeave={pausePreview}>
         <div className="pcover__layer p2__rail" />
         <div className="pcover__layer p2__desktop">
-          <img src="/images/portfolio-lab/projects/arkan-desktop.png" alt="Arkan Tech desktop interface" loading="lazy" />
-          {hasMounted && (
-            <video ref={videoRef} className="pcover__video" src="/images/portfolio-lab/projects/arkan-preview.mp4" muted loop playsInline preload="metadata" />
+          <img src="/images/portfolio-lab/projects/arkan-desktop.webp" alt="Arkan Tech desktop interface" loading="lazy" decoding="async" />
+          {previewActive && (
+            <video ref={videoRef} className="pcover__video" src="/images/portfolio-lab/projects/arkan-preview.mp4" autoPlay muted loop playsInline preload="none" />
           )}
         </div>
         <div className="pcover__layer p2__mobile">
-          <img src="/images/portfolio-lab/projects/arkan-mobile.png" alt="Arkan Tech mobile interface" loading="lazy" />
+          <img src="/images/portfolio-lab/projects/arkan-mobile.webp" alt="Arkan Tech mobile interface" loading="lazy" decoding="async" />
         </div>
       </div>
     );
@@ -74,7 +71,7 @@ export default function PortfolioCover({ slug }: { slug: PortfolioSlug }) {
           </svg>
         </div>
         <div className="pcover__layer p3__ui">
-          <img src="/images/portfolio-lab/projects/precisign-desktop.png" alt="PreciSign enterprise dashboard" loading="lazy" />
+          <img src="/images/portfolio-lab/projects/precisign-desktop.png" alt="PreciSign enterprise dashboard" loading="lazy" decoding="async" />
         </div>
       </div>
     );
@@ -85,10 +82,10 @@ export default function PortfolioCover({ slug }: { slug: PortfolioSlug }) {
       <div className="pcover pcover--azmeel">
         <div className="pcover__layer p4__cloud" />
         <div className="pcover__layer p4__window">
-          <img src="/images/portfolio-lab/projects/azmeel-desktop.png" alt="Azmeel Travels cabin window view" loading="lazy" />
+          <img src="/images/portfolio-lab/projects/azmeel-desktop.webp" alt="Azmeel Travels cabin window view" loading="lazy" decoding="async" />
         </div>
         <div className="pcover__layer p4__card">
-          <img src="/images/portfolio-lab/projects/azmeel-mobile.png" alt="Azmeel Travels mobile experience" loading="lazy" />
+          <img src="/images/portfolio-lab/projects/azmeel-mobile.webp" alt="Azmeel Travels mobile experience" loading="lazy" decoding="async" />
         </div>
       </div>
     );
@@ -98,13 +95,13 @@ export default function PortfolioCover({ slug }: { slug: PortfolioSlug }) {
     return (
       <div className="pcover pcover--deenflix" onMouseEnter={playPreview} onMouseLeave={pausePreview}>
         <div className="pcover__layer p5__wall">
-          <img src="/images/portfolio-lab/projects/deenflix-desktop.png" alt="Deenflix streaming interface" loading="lazy" />
-          {hasMounted && (
-            <video ref={videoRef} className="pcover__video" src="/images/portfolio-lab/projects/deenflix-preview.mp4" muted loop playsInline preload="metadata" />
+          <img src="/images/portfolio-lab/projects/deenflix-desktop.webp" alt="Deenflix streaming interface" loading="lazy" decoding="async" />
+          {previewActive && (
+            <video ref={videoRef} className="pcover__video" src="/images/portfolio-lab/projects/deenflix-preview.mp4" autoPlay muted loop playsInline preload="none" />
           )}
         </div>
         <div className="pcover__layer p5__mobile">
-          <img src="/images/portfolio-lab/projects/deenflix-mobile.png" alt="Deenflix mobile app" loading="lazy" />
+          <img src="/images/portfolio-lab/projects/deenflix-mobile.webp" alt="Deenflix mobile app" loading="lazy" decoding="async" />
         </div>
       </div>
     );
@@ -115,13 +112,13 @@ export default function PortfolioCover({ slug }: { slug: PortfolioSlug }) {
       <div className="pcover pcover--blindbuy" onMouseEnter={playPreview} onMouseLeave={pausePreview}>
         <div className="pcover__layer p6__ring" />
         <div className="pcover__layer p6__canvas">
-          <img src="/images/portfolio-lab/projects/blindbuy-desktop.png" alt="Blind Buy desktop experience" loading="lazy" />
-          {hasMounted && (
-            <video ref={videoRef} className="pcover__video" src="/images/portfolio-lab/projects/blindbuy-preview.mp4" muted loop playsInline preload="metadata" />
+          <img src="/images/portfolio-lab/projects/blindbuy-desktop.png" alt="Blind Buy desktop experience" loading="lazy" decoding="async" />
+          {previewActive && (
+            <video ref={videoRef} className="pcover__video" src="/images/portfolio-lab/projects/blindbuy-preview.mp4" autoPlay muted loop playsInline preload="none" />
           )}
         </div>
         <div className="pcover__layer p6__strip">
-          <img src="/images/portfolio-lab/projects/blindbuy-mobile.png" alt="Blind Buy mobile showcase" loading="lazy" />
+          <img src="/images/portfolio-lab/projects/blindbuy-mobile.png" alt="Blind Buy mobile showcase" loading="lazy" decoding="async" />
         </div>
       </div>
     );
@@ -130,13 +127,13 @@ export default function PortfolioCover({ slug }: { slug: PortfolioSlug }) {
   return (
     <div className="pcover pcover--sehrifinder" onMouseEnter={playPreview} onMouseLeave={pausePreview}>
       <div className="pcover__layer p7__desktop">
-        <img src="/images/portfolio-lab/projects/sehri-desktop.png" alt="Sehri Finder desktop" loading="lazy" />
+        <img src="/images/portfolio-lab/projects/sehri-desktop.webp" alt="Sehri Finder desktop" loading="lazy" decoding="async" />
       </div>
       <div className="pcover__layer pcover__phone p7__phone">
         <div className="pcover__phone-screen">
-          <img src="/images/portfolio-lab/projects/sehri-mobile.png" alt="Sehri Finder mobile discovery" loading="lazy" />
-          {hasMounted && (
-            <video ref={videoRef} className="pcover__video" src="/images/portfolio-lab/projects/sehri-preview.mp4" muted loop playsInline preload="metadata" />
+          <img src="/images/portfolio-lab/projects/sehri-mobile.webp" alt="Sehri Finder mobile discovery" loading="lazy" decoding="async" />
+          {previewActive && (
+            <video ref={videoRef} className="pcover__video" src="/images/portfolio-lab/projects/sehri-preview.mp4" autoPlay muted loop playsInline preload="none" />
           )}
         </div>
       </div>

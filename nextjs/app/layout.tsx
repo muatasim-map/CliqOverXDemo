@@ -1,6 +1,29 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { Gabarito, Onest, Instrument_Serif } from 'next/font/google';
 import './globals.css';
+
+const gabarito = Gabarito({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-1',
+  display: 'swap',
+});
+
+const onest = Onest({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-2',
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-3',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: "Cliqover — Independent Digital Agency",
@@ -19,15 +42,13 @@ export const metadata: Metadata = {
 // Runs before the first paint, as in the HTML version: scroll motion is switched on only where the browser has
 // CSS scroll-driven animations and the visitor has not asked for reduced motion. The CSS reads html[data-8b-live].
 const motionGate = "if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');";
+const introGate = "try{if(matchMedia('(prefers-reduced-motion: no-preference)').matches&&window.scrollY<40&&!sessionStorage.getItem('cliqover_intro_seen')){document.documentElement.setAttribute('data-intro','active')}else{document.documentElement.setAttribute('data-intro','done')}}catch(e){document.documentElement.setAttribute('data-intro','done')}";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${gabarito.variable} ${onest.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="preload" href="https://fonts.gstatic.com/s/gabarito/v9/QGYtz_0dZAGKJJ4t3HtoW4U.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href="https://fonts.gstatic.com/s/onest/v11/gNMKW3F-SZuj7xmf-HY.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <script dangerouslySetInnerHTML={{ __html: motionGate }} />
+        <script dangerouslySetInnerHTML={{ __html: motionGate + introGate }} />
       </head>
       <body className="m-text">{children}</body>
     </html>

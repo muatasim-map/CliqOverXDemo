@@ -1,6 +1,6 @@
 /* section:capabilities: from the HTML version's <style data-8b-part="section:capabilities"> block */
 @layer template.sections {
-#capabilities { position: relative; padding: calc(var(--space-2) * 0.6) var(--space-1) var(--space-2); background: var(--color-1); color: var(--color-2); }
+#capabilities { position: relative; padding: clamp(108px, 13.5svh, 152px) var(--space-1) var(--space-2); background: var(--color-1); color: var(--color-2); }
 #capabilities .capabilities__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-bottom: clamp(40px, 7vh, 80px); }
 #capabilities .capabilities__lead { max-width: 27rem; color: var(--color-5); }
 #capabilities .capabilities__deck { display: grid; gap: 20px; }
