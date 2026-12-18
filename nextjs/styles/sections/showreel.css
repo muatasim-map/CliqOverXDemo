@@ -1,0 +1,262 @@
+/* section:showreel (S06): 5-phase 3D Edge-to-Face Reveal + Apple-keynote Graphite Black Titanium hardware */
+@layer template.sections {
+#showreel { position: relative; z-index: 4; background: var(--color-1); color: var(--color-2); overflow: clip; }
+#showreel .showreel__stage { position: relative; display: grid; place-items: center; width: 100%; height: 100svh; min-height: 580px; padding: clamp(64px, 8svh, 80px) var(--space-1) clamp(58px, 8svh, 74px); overflow: clip; }
+#showreel .showreel__wash { position: absolute; inset: 0; z-index: 0; background: var(--color-2); opacity: 0; pointer-events: none; }
+
+/* Experimental monumental typography (solid + contour layers for smooth scrub cross-fade) */
+#showreel .showreel__title { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; margin: 0; }
+#showreel .showreel__line { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--font-1); font-size: clamp(38px, 8.2vw, 132px); font-weight: 800; line-height: 0.88; letter-spacing: -0.055em; will-change: transform, opacity; }
+#showreel .showreel__solid { display: block; color: var(--color-2); will-change: opacity; }
+#showreel .showreel__stroke { position: absolute; inset: 0; display: block; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-2) 68%, transparent); opacity: 0; will-change: opacity; }
+
+/* 3D Perspective Stage & Nested Transform Wrappers (~79svh leaves clean room for external controls below) */
+#showreel .showreel__scene {
+  --reel-h: min(79svh, calc((100vw - 2 * var(--space-1)) / var(--reel-ar, 0.5625)));
+  --device-depth: 14px;
+  --device-radius: 38px;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+}
+#showreel .showreel__traj { transform-style: preserve-3d; will-change: transform; }
+#showreel .showreel__rot { transform-style: preserve-3d; will-change: transform; }
+#showreel .showreel__scale { transform-style: preserve-3d; will-change: transform; }
+
+/* Physical 3D Flagship Device Chassis (adaptive 9:16 portrait proportions) */
+#showreel .showreel__device {
+  position: relative;
+  height: var(--reel-h);
+  width: auto;
+  aspect-ratio: var(--reel-ar, 0.5625);
+  max-width: calc(100vw - 2 * var(--space-1));
+  max-height: 79svh;
+  transform-style: preserve-3d;
+}
+
+/* Dense milled Graphite Black Titanium chassis slices (inset slightly so Phase 01 edge has zero whiskers) */
+#showreel .showreel__chassis-slice {
+  position: absolute;
+  inset: 0.5px;
+  border-radius: var(--device-radius);
+  background: linear-gradient(135deg, #29292D 0%, #18181C 52%, #29292D 100%);
+  box-shadow: inset 0 0 0 0.5px #343438;
+  pointer-events: none;
+}
+
+/* Front satin Graphite Titanium band + slim #080809 screen bezel */
+#showreel .showreel__face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--device-radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+#showreel .showreel__face--front {
+  transform: translateZ(calc(var(--device-depth) / 2));
+  padding: 4px;
+  background: linear-gradient(138deg, #43434a 0%, #29292D 26%, #18181C 68%, #29292D 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px #626268,
+    inset 0 0 0 2px #18181C,
+    0 34px 90px rgba(0, 0, 0, 0.85);
+}
+#showreel .showreel__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--device-radius) - 4px);
+  border: 2.5px solid #080809;
+  background: #080809;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+}
+#showreel .showreel__face--back {
+  transform: rotateY(180deg) translateZ(calc(var(--device-depth) / 2));
+  background: linear-gradient(145deg, #29292D 0%, #18181C 100%);
+  box-shadow: inset 0 0 0 1px #343438;
+}
+
+/* Subtle Dynamic Island pill, sapphire lens glint & recessed earpiece slit */
+#showreel .showreel__speaker {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  z-index: 4;
+  width: 14%;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #18181C;
+  box-shadow: 0 0.5px 0 rgba(98, 98, 104, 0.35);
+  pointer-events: none;
+}
+#showreel .showreel__island {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 26%;
+  max-width: 84px;
+  height: 19px;
+  padding-inline: 6px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #080809;
+  box-shadow: inset 0 0 0 0.75px rgba(98, 98, 104, 0.32), 0 1px 4px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+#showreel .showreel__island-lens {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 32%, #4e6399 0%, #182038 48%, #080809 100%);
+  box-shadow: inset 0 0 0 0.75px rgba(98, 98, 104, 0.45);
+}
+
+/* Refined Graphite Titanium side buttons */
+#showreel .showreel__btn {
+  position: absolute;
+  width: 2.5px;
+  border-radius: 1.5px;
+  background: linear-gradient(180deg, #626268 0%, #29292D 45%, #18181C 100%);
+  box-shadow: 0 0 0 0.5px #18181C, inset 0 0.5px 0 rgba(255, 255, 255, 0.25);
+  transform: translateZ(0);
+  pointer-events: none;
+}
+#showreel .showreel__btn--action { left: -2px; top: 19%; height: 4.2%; }
+#showreel .showreel__btn--vol-up { left: -2px; top: 26.5%; height: 7.5%; }
+#showreel .showreel__btn--vol-dn { left: -2px; top: 36%; height: 7.5%; }
+#showreel .showreel__btn--power  { right: -2px; top: 28.5%; height: 11.5%; }
+
+/* Bottom metallic edge (Phase 01: full-width flush dark titanium bar with USB-C, Pentalobe screws, speakers, #343438 antenna bands) */
+#showreel .showreel__edge--bottom {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 0;
+  height: var(--device-depth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #43434a 0%, #29292D 42%, #18181C 100%);
+  transform-origin: 50% 50%;
+  transform: translateY(50%) rotateX(-90deg);
+  overflow: hidden;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: inset 0 1px 0 #626268, inset 0 -1px 0 #080809;
+}
+#showreel .showreel__antenna {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.5px;
+  background: #343438;
+  opacity: 0.75;
+}
+#showreel .showreel__antenna--l { left: 9%; }
+#showreel .showreel__antenna--r { right: 9%; }
+#showreel .showreel__speakers {
+  display: flex;
+  gap: 2.5px;
+  position: relative;
+  z-index: 1;
+}
+#showreel .showreel__speakers i {
+  display: block;
+  width: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: #080809;
+  box-shadow: 0 0.5px 0 #626268;
+}
+#showreel .showreel__screw {
+  display: block;
+  width: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: #18181C;
+  box-shadow: 0 0 0 0.5px #626268;
+  position: relative;
+  z-index: 1;
+}
+#showreel .showreel__usbc {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 6px;
+  border-radius: 999px;
+  background: #080809;
+  box-shadow: inset 0 1px 1.5px #000000, 0 0 0 0.75px #626268;
+}
+#showreel .showreel__usbc::after {
+  content: "";
+  width: 12px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: #343438;
+}
+
+/* Thin controlled specular highlight along the titanium edge */
+#showreel .showreel__edge-spec {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -44%;
+  width: 38%;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent 0%, rgba(98, 98, 104, 0.55) 35%, rgba(255, 255, 255, 0.36) 50%, rgba(98, 98, 104, 0.55) 65%, transparent 100%);
+  filter: blur(1.5px);
+  will-change: left, opacity;
+}
+
+/* Soft studio reflection on the OLED glass responding to rotation */
+#showreel .showreel__glare {
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: -65%;
+  width: 70%;
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.02) 58%, transparent 74%);
+  pointer-events: none;
+  opacity: 0;
+  will-change: left, opacity;
+}
+
+#showreel .showreel__video { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+
+/* Minimal compact playback controls placed cleanly below the phone frame */
+#showreel .showreel__controls { position: absolute; left: 50%; bottom: -48px; z-index: 5; display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid color-mix(in srgb, var(--color-2) 16%, transparent); border-radius: var(--radius-2); background: color-mix(in srgb, var(--color-1) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transform: translateX(-50%); will-change: transform, opacity; }
+#showreel .showreel__ctrl { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: var(--radius-2); background: transparent; color: var(--color-2); cursor: pointer; transition: background-color .25s, color .25s; }
+#showreel .showreel__ctrl svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#showreel .showreel__ctrl[data-active="true"] { background: var(--color-3); color: var(--color-2); }
+@media (hover: hover) { #showreel .showreel__ctrl:hover { background: color-mix(in srgb, var(--color-2) 14%, transparent); } #showreel .showreel__ctrl[data-active="true"]:hover { background: var(--color-3); } }
+#showreel .showreel__ctrl:focus-visible { outline: 2px solid var(--color-3); outline-offset: 2px; }
+
+/* Connecting Cliqover red dot for Exit handoff into #method */
+#showreel .showreel__dot { position: absolute; left: 50%; top: 50%; z-index: 4; width: clamp(22px, 2.4vw, 34px); height: clamp(22px, 2.4vw, 34px); border-radius: var(--radius-2); background: var(--color-3); transform: translate(-50%, -50%) scale(0); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+
+/* Graceful static fallback when visitor prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #showreel .showreel__stage { height: auto; min-height: 100svh; padding-block: var(--space-2); gap: 32px; }
+  #showreel .showreel__title { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2em; }
+  #showreel .showreel__line { position: static; transform: none; font-size: clamp(38px, 7vw, 108px); }
+  #showreel .showreel__scene { --reel-h: min(78svh, calc((100vw - 2 * var(--space-1)) / var(--reel-ar, 0.5625))); perspective: none; }
+  #showreel .showreel__chassis-slice, #showreel .showreel__edge--bottom, #showreel .showreel__face--back, #showreel .showreel__glare, #showreel .showreel__btn { display: none; }
+  #showreel .showreel__face--front { transform: none; }
+}
+}

@@ -3,11 +3,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 
 const LINKS = [
-  { href: '#work', label: 'Work' },
   { href: '#capabilities', label: 'Services' },
+  { href: '#work', label: 'Work' },
   { href: '#method', label: 'Approach' },
-  { href: '#studio', label: 'Studio' },
-  { href: '#journal', label: 'Journal' },
   { href: '#contact', label: 'Contact' }
 ];
 
@@ -60,7 +58,7 @@ export default function NavMenu() {
             </li>
           ))}
         </ul>
-        <p className="m-text menu__foot">hello@onda.example · Lisbon and Brooklyn</p>
+        <p className="m-text menu__foot">info@cliqover.com · Dubai, UAE</p>
       </div>
     </>
   );

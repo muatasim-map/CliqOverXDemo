@@ -1,8 +1,39 @@
-/* section:navigation: from the HTML version's <style data-8b-part="section:navigation"> block */
+/* section:navigation: transparent adaptive Cliqover logo + floating center nav + CTA */
 @layer template.sections {
 #navigation { position: fixed; z-index: 40; inset: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 14px var(--space-1); pointer-events: none; }
 #navigation > * { pointer-events: auto; }
-#navigation .nav__brand { display: inline-flex; align-items: baseline; min-height: 48px; padding: 9px 18px 0; border-radius: var(--radius-2); background: var(--color-1); color: var(--color-2); font-family: var(--font-1); font-size: 25px; font-weight: 800; line-height: 1.2; letter-spacing: -0.05em; text-decoration: none; }
+
+/* Transparent adaptive brand mark (no capsule) */
+#navigation .nav__brand { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: transparent; border-radius: 0; box-shadow: none; text-decoration: none; }
+#navigation .nav__brand:focus-visible { outline: 2px solid var(--color-3); outline-offset: 6px; border-radius: 4px; }
+#navigation .nav__logo-wrap { position: relative; display: block; width: 120px; aspect-ratio: 1243 / 283; flex: none; }
+#navigation .nav__logo-layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; transition: opacity .28s ease; }
+#navigation .nav__logo-ptr { transform-origin: 8% 55%; transition: opacity .28s ease, transform .38s cubic-bezier(.16, .84, .24, 1); }
+
+/* Theme contrast switching driven by ScrollTrigger [data-logo-theme] */
+#navigation[data-logo-theme="dark"] .nav__logo-wm--dark,
+#navigation[data-logo-theme="dark"] .nav__logo-ptr--red { opacity: 1; }
+
+#navigation[data-logo-theme="light"] .nav__logo-wm--light,
+#navigation[data-logo-theme="light"] .nav__logo-ptr--red { opacity: 1; }
+
+#navigation[data-logo-theme="red"] .nav__logo-wm--red,
+#navigation[data-logo-theme="red"] .nav__logo-ptr--white { opacity: 1; }
+
+@media (hover: hover) {
+  #navigation .nav__brand:hover .nav__logo-ptr { transform: translate(-2px, -2px) rotate(-5deg) scale(1.06); }
+}
+
+@media (min-width: 900px) {
+  #navigation .nav__logo-wrap { width: 160px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #navigation .nav__logo-layer,
+  #navigation .nav__logo-ptr { transition: none; }
+  #navigation .nav__brand:hover .nav__logo-ptr { transform: none; }
+}
+
 #navigation .nav__links { margin-inline: auto; padding: 0 8px; border-radius: var(--radius-2); background: var(--color-1); color: var(--color-2); }
 #navigation .nav__links ul { display: flex; }
 #navigation .nav__cta { box-shadow: var(--shadow-3); }

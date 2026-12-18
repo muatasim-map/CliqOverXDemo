@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#0d0c11"/>
+  <circle cx="600" cy="450" r="300" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+  <circle cx="600" cy="450" r="200" stroke="#e11d48" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 10"/>
+  <path d="M270 300 C 400 300, 440 450, 600 450 C 760 450, 800 280, 930 280" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3"/>
+  <path d="M270 600 C 400 600, 440 450, 600 450 C 760 450, 800 620, 930 620" stroke="#e11d48" stroke-width="4"/>
+  <rect x="170" y="245" width="150" height="110" rx="20" fill="#1f1d26" stroke="#ffffff" stroke-opacity="0.18"/>
+  <rect x="170" y="545" width="150" height="110" rx="20" fill="#1f1d26" stroke="#ffffff" stroke-opacity="0.18"/>
+  <rect x="880" y="225" width="150" height="110" rx="20" fill="#1f1d26" stroke="#ffffff" stroke-opacity="0.18"/>
+  <rect x="880" y="565" width="150" height="110" rx="20" fill="#1f1d26" stroke="#ffffff" stroke-opacity="0.18"/>
+  <circle cx="600" cy="450" r="78" fill="#e11d48"/>
+  <circle cx="600" cy="450" r="32" fill="#ffffff"/>
+  <circle cx="245" cy="300" r="14" fill="#ffffff"/>
+  <circle cx="245" cy="600" r="14" fill="#e11d48"/>
+  <circle cx="955" cy="280" r="14" fill="#ffffff"/>
+  <circle cx="955" cy="620" r="14" fill="#e11d48"/>
+</svg>

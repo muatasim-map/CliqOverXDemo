@@ -3,13 +3,13 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: "Onda — brand, product and AI studio",
-  description: "Onda is an independent brand, product and AI studio in Lisbon and Brooklyn. We make the things people come back to.",
+  title: "Cliqover — Independent Digital Agency",
+  description: "We're Cliqover, an independent digital agency. We design, build and grow brands, websites and digital products that people love.",
   generator: "8B Templates",
   openGraph: {
     type: 'website',
-    title: "Onda — brand, product and AI studio",
-    description: "Onda is an independent brand, product and AI studio in Lisbon and Brooklyn. We make the things people come back to.",
+    title: "Cliqover — Independent Digital Agency",
+    description: "We're Cliqover, an independent digital agency. We design, build and grow brands, websites and digital products that people love.",
     // Placeholder: put your own 1200x630 preview here (or add app/opengraph-image.png).
     images: ["https://your-domain.example/preview.png"]
   },

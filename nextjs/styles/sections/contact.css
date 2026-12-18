@@ -12,6 +12,7 @@
 #contact .contact__places { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
 #contact .contact__places dt { margin-bottom: 6px; }
 #contact .contact__places dd a { text-decoration: none; }
+#contact .contact__socials { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 #contact .contact__form { display: grid; gap: 18px; padding: clamp(22px, 3vw, 40px); }
 #contact .contact__form label { display: grid; gap: 2px; color: var(--color-6); }
 #contact .contact__form .m-field { color: var(--color-1); }

@@ -1,0 +1,304 @@
+/* Bespoke 7-project living portfolio covers (shared by S04 Work & /portfolio-lab) */
+@layer template.sections {
+.pcover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 10.5;
+  overflow: hidden;
+  background: #0d0c11;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.pcover__layer {
+  position: absolute;
+  transition: transform 0.72s cubic-bezier(0.16, 0.84, 0.24, 1), opacity 0.45s ease, box-shadow 0.72s cubic-bezier(0.16, 0.84, 0.24, 1);
+  will-change: transform, opacity;
+}
+
+.pcover__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.pcover:hover .pcover__video {
+  opacity: 1;
+}
+
+/* Shared Titanium Phone Frame */
+.pcover__phone {
+  border-radius: 26px;
+  padding: 4px;
+  background: linear-gradient(138deg, #43434a 0%, #29292D 32%, #18181C 72%, #29292D 100%);
+  box-shadow: inset 0 0 0 1px #626268, 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+.pcover__phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 2px solid #080809;
+  background: #0B0D0E;
+}
+
+.pcover__phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* P01 — District 1: Night Arena (Approved Option B: Tactical Split-Stage) */
+.pcover--district1 { background: #080A09; }
+.pcover--district1 .p1__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(197, 255, 65, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 255, 65, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 35% 45%, #000 35%, transparent 82%);
+}
+.pcover--district1 .p1__arena {
+  left: 5%;
+  top: 10%;
+  width: 56%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+.pcover--district1 .p1__arena img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+.pcover--district1 .p1__phone {
+  right: 7%;
+  bottom: -16%;
+  width: 35%;
+  aspect-ratio: 9 / 19;
+  z-index: 3;
+  transform: rotate(-2deg);
+}
+.pcover--district1:hover .p1__arena { transform: translate3d(-6px, -4px, 0) scale(1.02); }
+.pcover--district1:hover .p1__phone { transform: translateY(-14px) rotate(0deg) scale(1.02); }
+
+/* P02 — Arkan Tech: Industrial Monumentality */
+.pcover--arkan {
+  background: radial-gradient(circle at 75% 20%, rgba(60, 168, 224, 0.18), transparent 56%), #050A12;
+}
+.pcover--arkan .p2__rail {
+  left: 4%;
+  top: 10%;
+  bottom: 10%;
+  width: 2px;
+  background: linear-gradient(180deg, #ff5449 0%, rgba(60, 168, 224, 0.45) 55%, transparent 100%);
+}
+.pcover--arkan .p2__desktop {
+  left: 8%;
+  top: 10%;
+  width: 68%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(60, 168, 224, 0.3);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
+  transform: rotateY(-8deg) rotateX(4deg);
+}
+.pcover--arkan .p2__desktop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcover--arkan .p2__mobile {
+  right: 6%;
+  bottom: 8%;
+  width: 25%;
+  aspect-ratio: 9 / 17.5;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(60, 168, 224, 0.38);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.9);
+  z-index: 3;
+}
+.pcover--arkan .p2__mobile img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.pcover--arkan:hover .p2__desktop { transform: rotateY(-2deg) rotateX(1deg) scale(1.02); }
+.pcover--arkan:hover .p2__mobile { transform: translate3d(-6px, -8px, 0) scale(1.03); }
+
+/* P03 — PreciSign: Paper to Digital */
+.pcover--precisign {
+  background: radial-gradient(circle at 20% 80%, rgba(7, 92, 112, 0.38), transparent 55%), #0E1D2C;
+}
+.pcover--precisign .p3__paper {
+  left: 6%;
+  top: 12%;
+  width: 34%;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  background: #F5F6F8;
+  padding: 5%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  transform: rotate(-5deg);
+  display: grid;
+  align-content: space-between;
+}
+.pcover--precisign .p3__lines { display: grid; gap: 7px; }
+.pcover--precisign .p3__lines span { display: block; height: 5px; border-radius: 99px; background: #cbd5e1; }
+.pcover--precisign .p3__lines span:nth-child(2) { width: 78%; }
+.pcover--precisign .p3__lines span:nth-child(3) { width: 58%; }
+.pcover--precisign .p3__sig { width: 74%; stroke: #075C70; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-dasharray: 180; stroke-dashoffset: 40; transition: stroke-dashoffset 0.7s ease; }
+.pcover--precisign .p3__ui {
+  right: 5%;
+  top: 14%;
+  width: 66%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(230, 247, 242, 0.25);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65);
+  z-index: 3;
+}
+.pcover--precisign .p3__ui img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+.pcover--precisign:hover .p3__paper { transform: rotate(-2deg) translate3d(-6px, -6px, 0); }
+.pcover--precisign:hover .p3__sig { stroke-dashoffset: 0; }
+.pcover--precisign:hover .p3__ui { transform: translate3d(4px, -6px, 0) scale(1.02); }
+
+/* P04 — Azmeel Travels: Above the Clouds */
+.pcover--azmeel {
+  background: linear-gradient(155deg, #0C1F44 0%, #1A438B 52%, #EFE6D8 140%);
+}
+.pcover--azmeel .p4__cloud {
+  left: -10%;
+  right: -10%;
+  bottom: -15%;
+  height: 44%;
+  background: radial-gradient(ellipse at 50% 80%, rgba(239, 230, 216, 0.34), transparent 72%);
+  filter: blur(18px);
+}
+.pcover--azmeel .p4__window {
+  left: 6%;
+  top: 9%;
+  width: 60%;
+  height: 82%;
+  border-radius: 140px;
+  overflow: hidden;
+  border: 4px solid rgba(239, 230, 216, 0.45);
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.55);
+}
+.pcover--azmeel .p4__window img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcover--azmeel .p4__card {
+  right: 7%;
+  bottom: 10%;
+  width: 28%;
+  aspect-ratio: 9 / 16.5;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(242, 184, 114, 0.45);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+  z-index: 3;
+}
+.pcover--azmeel .p4__card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcover--azmeel:hover .p4__window { transform: scale(1.03); }
+.pcover--azmeel:hover .p4__card { transform: translate3d(-6px, -10px, 0) scale(1.03); }
+
+/* P05 — Deenflix: The Cinema Wall */
+.pcover--deenflix {
+  background: radial-gradient(circle at 50% 45%, rgba(229, 9, 20, 0.24), transparent 62%), #080808;
+}
+.pcover--deenflix .p5__wall {
+  left: 5%;
+  top: 10%;
+  width: 72%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.85);
+  transform: rotateY(6deg);
+}
+.pcover--deenflix .p5__wall img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcover--deenflix .p5__mobile {
+  right: 5%;
+  bottom: -8%;
+  width: 26%;
+  aspect-ratio: 9 / 18;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(229, 9, 20, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+  z-index: 3;
+}
+.pcover--deenflix .p5__mobile img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.pcover--deenflix:hover .p5__wall { transform: rotateY(1deg) scale(1.02); }
+.pcover--deenflix:hover .p5__mobile { transform: translateY(-14px) scale(1.03); }
+
+/* P06 — Blind Buy: The Unknown */
+.pcover--blindbuy {
+  background: radial-gradient(circle at 80% 20%, rgba(255, 166, 61, 0.2), transparent 52%), #151515;
+}
+.pcover--blindbuy .p6__ring {
+  right: 12%;
+  top: 10%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 2px solid #FFA63D;
+  opacity: 0.55;
+}
+.pcover--blindbuy .p6__canvas {
+  left: 5%;
+  top: 11%;
+  width: 66%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
+}
+.pcover--blindbuy .p6__canvas img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcover--blindbuy .p6__strip {
+  right: 6%;
+  bottom: 8%;
+  width: 26%;
+  aspect-ratio: 9 / 17.5;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 0, 0, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  z-index: 3;
+}
+.pcover--blindbuy .p6__strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcover--blindbuy:hover .p6__ring { transform: scale(1.12); opacity: 0.85; }
+.pcover--blindbuy:hover .p6__canvas { transform: translate3d(-4px, -4px, 0) scale(1.02); }
+.pcover--blindbuy:hover .p6__strip { transform: translate3d(4px, -10px, 0) scale(1.03); }
+
+/* P07 — Sehri Finder: Before Dawn */
+.pcover--sehrifinder {
+  background: radial-gradient(circle at 50% 25%, rgba(212, 175, 53, 0.22), transparent 58%), #0A2E23;
+}
+.pcover--sehrifinder .p7__desktop {
+  left: 5%;
+  top: 12%;
+  width: 56%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 53, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.pcover--sehrifinder .p7__desktop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcover--sehrifinder .p7__phone {
+  right: 8%;
+  bottom: -14%;
+  width: 34%;
+  aspect-ratio: 9 / 19;
+  z-index: 3;
+  transform: rotate(2deg);
+}
+.pcover--sehrifinder:hover .p7__desktop { transform: translate3d(-6px, -4px, 0) scale(1.02); }
+.pcover--sehrifinder:hover .p7__phone { transform: translateY(-14px) rotate(0deg) scale(1.02); }
+}

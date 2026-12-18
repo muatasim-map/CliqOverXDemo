@@ -1,0 +1,439 @@
+/* /portfolio-lab: Cliqover S04 Art Direction Review Gate */
+.plab {
+  min-height: 100svh;
+  background: #0d0c11;
+  color: #ffffff;
+  padding: clamp(96px, 12vh, 140px) var(--space-1) clamp(80px, 10vh, 120px);
+}
+
+.plab__inner {
+  max-width: 1400px;
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(56px, 8vh, 96px);
+}
+
+.plab__header {
+  display: grid;
+  gap: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 32px;
+}
+
+.plab__eyebrow {
+  font-family: var(--font-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-3);
+}
+
+.plab__title {
+  margin: 0;
+  font-family: var(--font-1);
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+
+.plab__sub {
+  max-width: 48rem;
+  color: #aaa7b4;
+  font-family: var(--font-2);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.plab__section {
+  display: grid;
+  gap: 28px;
+}
+
+.plab__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.plab__h2 {
+  margin: 0;
+  font-family: var(--font-1);
+  font-size: clamp(24px, 2.8vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.plab__note {
+  margin: 0;
+  color: #aaa7b4;
+  font-size: 14px;
+}
+
+/* Reference Reconnaissance Board */
+.plab__refs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.plab__ref-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: #16141c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.plab__ref-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #0d0c11;
+}
+
+.plab__ref-name {
+  font-family: var(--font-1);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.plab__ref-takeaway {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #aaa7b4;
+}
+
+/* Benchmark Grid (District 1 Option A & Option B) */
+.plab__bench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .plab__bench-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.plab__bench-item {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 28px;
+  background: #14121a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.plab__bench-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.plab__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(197, 255, 65, 0.14);
+  color: #C5FF41;
+  border: 1px solid rgba(197, 255, 65, 0.35);
+}
+
+.plab__link {
+  color: #ffffff;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Exact ONDA .case card aspect ratio (16 / 10.5) */
+.plab__cover-wrap {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.d1-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #0B0D0E;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+/* Shared District 1 Graphite Titanium Phone Frame */
+.d1-phone {
+  position: relative;
+  border-radius: 28px;
+  padding: 4px;
+  background: linear-gradient(138deg, #43434a 0%, #29292D 32%, #18181C 72%, #29292D 100%);
+  box-shadow:
+    inset 0 0 0 1px #626268,
+    0 24px 60px rgba(0, 0, 0, 0.85);
+  transition: transform 0.65s cubic-bezier(0.16, 0.84, 0.24, 1), box-shadow 0.65s cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+.d1-phone__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 2px solid #080809;
+  background: #0B0D0E;
+}
+
+.d1-phone__screen img,
+.d1-phone__screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Option A: Floodlight Monument (3D Angled Hardware + Arena Backdrop + Floating HUD Pill) */
+.d1-cover--a {
+  background: radial-gradient(circle at 65% 15%, rgba(197, 255, 65, 0.16), transparent 55%), #080A09;
+}
+
+.d1-cover--a .d1-a__bg {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  opacity: 0.72;
+  transition: transform 0.8s cubic-bezier(0.16, 0.84, 0.24, 1), opacity 0.6s ease;
+}
+
+.d1-cover--a .d1-a__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(8, 10, 9, 0.88) 0%, rgba(8, 10, 9, 0.32) 55%, rgba(8, 10, 9, 0.65) 100%);
+}
+
+.d1-cover--a .d1-a__hud {
+  position: absolute;
+  left: 7%;
+  bottom: 16%;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(22, 25, 27, 0.82);
+  border: 1px solid rgba(197, 255, 65, 0.28);
+  backdrop-filter: blur(12px);
+  transition: transform 0.65s cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+.d1-cover--a .d1-a__hud-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #C5FF41;
+  text-transform: uppercase;
+}
+
+.d1-cover--a .d1-a__hud-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #C5FF41;
+}
+
+.d1-cover--a .d1-a__hud-title {
+  font-family: var(--font-1);
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #F5F5F5;
+}
+
+.d1-cover--a .d1-a__hud-sub {
+  font-size: 12px;
+  color: #A2A9AB;
+}
+
+.d1-cover--a .d1-a__phone {
+  position: absolute;
+  right: 9%;
+  top: 7%;
+  width: 34%;
+  aspect-ratio: 9 / 19;
+  z-index: 3;
+  transform: rotateY(-15deg) rotateX(6deg) rotateZ(-4deg);
+}
+
+.d1-cover--a .d1-a__glow {
+  position: absolute;
+  right: 10%;
+  bottom: -14%;
+  width: 36%;
+  height: 28%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(197, 255, 65, 0.26) 0%, transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.d1-cover--a:hover .d1-a__bg {
+  transform: scale(1.06) translateX(-1.5%);
+  opacity: 0.88;
+}
+
+.d1-cover--a:hover .d1-a__hud {
+  transform: translate3d(8px, -6px, 0);
+}
+
+.d1-cover--a:hover .d1-a__phone {
+  transform: rotateY(-5deg) rotateX(2deg) rotateZ(-1deg) translateY(-6px) scale(1.03);
+  box-shadow:
+    inset 0 0 0 1px #7c7c84,
+    0 32px 80px rgba(0, 0, 0, 0.95);
+}
+
+/* Option B: Tactical Split-Stage (Architectural Arena Plane + Bleed-Cropped Live Video Phone) */
+.d1-cover--b {
+  background: #080A09;
+}
+
+.d1-cover--b .d1-b__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(197, 255, 65, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 255, 65, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 35% 45%, #000 35%, transparent 80%);
+}
+
+.d1-cover--b .d1-b__arena {
+  position: absolute;
+  left: 5%;
+  top: 10%;
+  width: 56%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  transition: transform 0.7s cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+.d1-cover--b .d1-b__arena img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.d1-cover--b .d1-b__phone {
+  position: absolute;
+  right: 7%;
+  bottom: -16%;
+  width: 35%;
+  aspect-ratio: 9 / 19;
+  z-index: 3;
+  transform: translateY(0) rotate(-2deg);
+}
+
+.d1-cover--b .d1-b__video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.d1-cover--b:hover .d1-b__arena {
+  transform: translate3d(-6px, -4px, 0) scale(1.02);
+}
+
+.d1-cover--b:hover .d1-b__phone {
+  transform: translateY(-16px) rotate(0deg) scale(1.02);
+}
+
+.d1-cover--b:hover .d1-b__video {
+  opacity: 1;
+}
+
+/* Source screenshots & direction notes */
+.plab__sources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.plab__sources img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.plab__notes {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #c7c4d1;
+}
+
+/* Remaining P02–P07 Queue Strip */
+.plab__queue {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.plab__queue-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #14121a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.plab__queue-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.plab__queue-name {
+  font-family: var(--font-1);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.plab__queue-status {
+  font-size: 12px;
+  color: #aaa7b4;
+}
+

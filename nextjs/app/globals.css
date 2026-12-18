@@ -11,6 +11,7 @@
 @import "../styles/layers.css";
 @import "../styles/tokens.css";
 @import "../styles/base.css";
+@import "../styles/cursor.css";
 @import "../styles/system.css";
 @import "../styles/sections/navigation.css";
 @import "../styles/sections/hero.css";
@@ -18,12 +19,14 @@
 @import "../styles/sections/work.css";
 @import "../styles/sections/again.css";
 @import "../styles/sections/capabilities.css";
+@import "../styles/sections/showreel.css";
 @import "../styles/sections/method.css";
 @import "../styles/sections/studio.css";
 @import "../styles/sections/journal.css";
-@import "../styles/sections/faq.css";
 @import "../styles/sections/contact.css";
 @import "../styles/sections/footer.css";
+@import "../styles/portfolio-covers.css";
+@import "../styles/portfolio-lab.css";
 @import "../styles/motion.css";
 @import "../styles/scenes/hero.css";
 @import "../styles/scenes/statement.css";

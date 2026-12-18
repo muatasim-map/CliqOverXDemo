@@ -1,81 +1,398 @@
-/** again: long-term clients: six cards on a wheel that turns with scroll (demo: years of partnership) (animation: scene:again) */
+'use client';
+
+import { useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+export interface CampaignPoster {
+  id: string;
+  num: string;
+  client: string;
+  category: string;
+  delivered: string;
+  purpose: string;
+  src: string;
+  url?: string;
+  cursorMode?: 'view-case-study' | 'explore-project';
+  ambientRgb: [number, number, number];
+}
+
+/** Exact Chromatic Gravity poster sequence with poster-ID-matched contextual storytelling */
+const POSTERS: CampaignPoster[] = [
+  {
+    id: 'blind-buy',
+    num: '01',
+    client: 'Blind Buy',
+    category: 'Creative Brand Experience',
+    delivered: 'Created a distinctive digital experience.',
+    purpose: 'To stand out.',
+    src: '/images/case-studies/blind-buy.webp',
+    url: 'https://blind-buy-landingpage.vercel.app/',
+    cursorMode: 'explore-project',
+    ambientRgb: [225, 29, 72],
+  },
+  {
+    id: 'salama-radiator',
+    num: '02',
+    client: 'Salama Radiator',
+    category: 'Google Ads & B2B Acquisition',
+    delivered: 'Refined their Google Ads strategy.',
+    purpose: 'To make every ad count.',
+    src: '/images/case-studies/salama-radiator.webp',
+    ambientRgb: [215, 38, 42],
+  },
+  {
+    id: 'precisign',
+    num: '03',
+    client: 'PreciSign',
+    category: 'Business Process Automation',
+    delivered: 'Built a digital approval system.',
+    purpose: 'To work smarter.',
+    src: '/images/case-studies/precisign.webp',
+    url: 'https://precisign-showcase.vercel.app/',
+    cursorMode: 'explore-project',
+    ambientRgb: [195, 40, 58],
+  },
+  {
+    id: 'shopelegancia',
+    num: '04',
+    client: 'Shopelegancia',
+    category: 'E-commerce Performance Marketing',
+    delivered: 'Developed a performance marketing strategy.',
+    purpose: 'To turn browsers into buyers.',
+    src: '/images/case-studies/shopelegancia.webp',
+    ambientRgb: [159, 18, 57],
+  },
+  {
+    id: 'glowing-girl-spa',
+    num: '05',
+    client: 'Glowing Girl Spa',
+    category: 'Instagram Lead Generation',
+    delivered: 'Created targeted Instagram campaigns.',
+    purpose: 'To attract the right customers.',
+    src: '/images/case-studies/glowing-girl-spa.webp',
+    ambientRgb: [232, 84, 128],
+  },
+  {
+    id: 'azmeel-travels',
+    num: '06',
+    client: 'Azmeel Travels',
+    category: 'Destination-led Digital Experiences',
+    delivered: 'Designed an immersive travel website.',
+    purpose: 'To turn discovery into demand.',
+    src: '/images/case-studies/azmeel-travels.webp',
+    url: 'https://azmeel-demowebsite.vercel.app/',
+    cursorMode: 'explore-project',
+    ambientRgb: [242, 118, 92],
+  },
+  {
+    id: 'arkan',
+    num: '07',
+    client: 'Arkan',
+    category: 'B2B Digital Positioning',
+    delivered: 'Designed a modern industrial website.',
+    purpose: 'To build digital credibility.',
+    src: '/images/case-studies/arkan.webp',
+    url: 'https://arkandemo.vercel.app/',
+    cursorMode: 'explore-project',
+    ambientRgb: [245, 130, 32],
+  },
+  {
+    id: 'kinzaad',
+    num: '08',
+    client: 'Kinzaad',
+    category: 'B2B Lead Generation',
+    delivered: 'Developed a B2B acquisition strategy.',
+    purpose: 'To unlock new opportunities.',
+    src: '/images/case-studies/kinzaad.webp',
+    ambientRgb: [218, 172, 62],
+  },
+  {
+    id: 'district-1',
+    num: '09',
+    client: 'District 1',
+    category: 'Digital Product Strategy',
+    delivered: 'Designed a multi-sport booking app.',
+    purpose: 'To simplify every booking.',
+    src: '/images/case-studies/district-1.webp',
+    url: 'https://district1-demo1.vercel.app/',
+    cursorMode: 'explore-project',
+    ambientRgb: [185, 240, 58],
+  },
+  {
+    id: 'sehri-finder',
+    num: '10',
+    client: 'Sehri Finder',
+    category: 'SEO & GEO',
+    delivered: 'Optimized their search visibility.',
+    purpose: 'To get discovered.',
+    src: '/images/case-studies/sehri-finder.webp',
+    url: 'https://www.sehrifinder.com/',
+    cursorMode: 'view-case-study',
+    ambientRgb: [20, 175, 120],
+  },
+];
+
+/** again (S05): Beyond the click — scroll-driven radial wheel with synchronized 2-line contextual storytelling */
 export default function Again() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const wheelRef = useRef<HTMLUListElement>(null);
+  const ambientRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLSpanElement>(null);
+  const line1Ref = useRef<HTMLParagraphElement>(null);
+  const line2Ref = useRef<HTMLParagraphElement>(null);
+  const orbitRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const perspRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const tiltRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const [heroIndex, setHeroIndex] = useState(0);
+  const heroIndexRef = useRef(0);
+
+  const total = POSTERS.length;
+
+  useGSAP(
+    () => {
+      if (typeof window === 'undefined') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const section = sectionRef.current;
+      const field = fieldRef.current;
+      const wheel = wheelRef.current;
+      const ambient = ambientRef.current;
+      const fill = fillRef.current;
+      if (!section || !field || !wheel || !ambient || !fill) return;
+
+      const animateStoryChange = (dir: number) => {
+        const l1 = line1Ref.current;
+        const l2 = line2Ref.current;
+        if (!l1 || !l2) return;
+
+        const travel = dir >= 0 ? 1 : -1;
+        gsap.fromTo(
+          l1,
+          { yPercent: travel * 105, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.28, ease: 'power3.out', overwrite: 'auto' }
+        );
+        gsap.fromTo(
+          l2,
+          { yPercent: travel * 105, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.32, delay: 0.045, ease: 'power3.out', overwrite: 'auto' }
+        );
+      };
+
+      const renderFromProgress = (rawProgress: number, dir: number) => {
+        const orbitT = Math.max(0, Math.min(1, (rawProgress - 0.03) / 0.87));
+        const exitT = rawProgress > 0.9 ? (rawProgress - 0.9) / 0.1 : 0;
+        const focus = orbitT * (total - 1);
+
+        fill.style.transform = `scaleX(${Math.max(0.06, Math.min(1, 0.06 + orbitT * 0.94)).toFixed(4)})`;
+
+        const i0 = Math.floor(focus);
+        const i1 = Math.min(total - 1, i0 + 1);
+        const frac = focus - i0;
+        const c0 = POSTERS[i0]?.ambientRgb ?? [225, 29, 72];
+        const c1 = POSTERS[i1]?.ambientRgb ?? [225, 29, 72];
+        const r = Math.round(c0[0] + (c1[0] - c0[0]) * frac);
+        const g = Math.round(c0[1] + (c1[1] - c0[1]) * frac);
+        const b = Math.round(c0[2] + (c1[2] - c0[2]) * frac);
+        ambient.style.setProperty('--gw-amb-rgb', `${r}, ${g}, ${b}`);
+        ambient.style.opacity = String((1 - exitT * 0.75).toFixed(3));
+
+        const nextHero = Math.round(focus);
+        if (nextHero !== heroIndexRef.current) {
+          heroIndexRef.current = nextHero;
+          setHeroIndex(nextHero);
+          animateStoryChange(dir);
+        }
+
+        const vw = window.innerWidth;
+        const spreadX = vw < 640 ? vw * 0.52 : Math.min(vw * 0.215, 310);
+
+        for (let i = 0; i < total; i++) {
+          const orbitEl = orbitRefs.current[i];
+          const perspEl = perspRefs.current[i];
+          const tiltEl = tiltRefs.current[i];
+          if (!orbitEl || !perspEl) continue;
+
+          const d = i - focus;
+          const absD = Math.abs(d);
+
+          const asymX = d > 0 ? d * 10 : d * 4;
+          const x = Math.sign(d) * Math.pow(absD, 0.88) * spreadX + asymX;
+          const y = absD * 76 + (d > 0 ? -absD * 6 : absD * 10) + exitT * 40;
+          const z = -(absD * 180 - Math.max(0, absD - 1) * 10) - exitT * 260;
+          const scale = Math.max(
+            0.52,
+            (1 - absD * 0.18 - Math.max(0, absD - 1) * 0.04) * (1 - exitT * 0.18)
+          );
+
+          const rotZ = Math.max(-44, Math.min(44, d * 20));
+          const rotY = Math.max(-28, Math.min(28, -d * 12.5));
+          const brightness = Math.max(0.52, 1 - absD * 0.18 - Math.max(0, absD - 1) * 0.04);
+
+          const visAlpha = absD > 2.38 ? 0 : absD > 1.85 ? 1 - (absD - 1.85) / 0.53 : 1;
+          const opacity = Math.max(0, visAlpha * (1 - exitT * 0.85));
+
+          orbitEl.style.zIndex = String(Math.round(100 - absD * 30));
+          orbitEl.style.opacity = opacity.toFixed(3);
+          orbitEl.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
+          orbitEl.style.pointerEvents = absD < 0.45 && exitT < 0.35 ? 'auto' : 'none';
+          orbitEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) scale(${scale.toFixed(4)})`;
+
+          perspEl.style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`;
+          perspEl.style.filter = `brightness(${brightness.toFixed(3)})`;
+
+          if (tiltEl && absD >= 0.35) {
+            gsap.set(tiltEl, { rotationX: 0, rotationY: 0 });
+          }
+        }
+      };
+
+      renderFromProgress(0, 1);
+
+      const driver = { progress: 0 };
+      gsap.to(driver, {
+        progress: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.35,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => renderFromProgress(driver.progress, self.direction),
+        },
+      });
+    },
+    { scope: sectionRef }
+  );
+
+  const handlePointerMove = (idx: number, e: React.PointerEvent<HTMLDivElement>) => {
+    if (idx !== heroIndexRef.current) return;
+    const tiltEl = tiltRefs.current[idx];
+    if (!tiltEl) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    gsap.to(tiltEl, {
+      rotationY: nx * 3.5,
+      rotationX: -ny * 3.0,
+      duration: 0.4,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    });
+  };
+
+  const handlePointerLeave = (idx: number) => {
+    const tiltEl = tiltRefs.current[idx];
+    if (!tiltEl) return;
+    gsap.to(tiltEl, {
+      rotationX: 0,
+      rotationY: 0,
+      duration: 0.55,
+      ease: 'power3.out',
+      overwrite: 'auto',
+    });
+  };
+
+  const activePoster = POSTERS[heroIndex] ?? POSTERS[0]!;
+
   return (
-    <section id="again" data-8b-section="again" aria-labelledby="again-title">
-      <div className="again__stage">
+    <section ref={sectionRef} id="again" data-8b-section="again" aria-labelledby="again-title">
+      <div className="gw__stage">
+        <div ref={ambientRef} className="gw__ambient" aria-hidden="true" />
+
         <div className="again__head">
-          <h2 className="m-text-3" id="again-title">Never a one-off<span className="m-dot" aria-hidden="true" /></h2>
-          <p className="m-text-5 again__lead">Most of our partners have been with us for more than five years. Every lap around, the work gets sharper.</p>
+          <h2 className="m-text-3" id="again-title">
+            Beyond the click<span className="m-dot" aria-hidden="true" />
+          </h2>
+          <div className="gw__story" aria-live="polite">
+            <div className="gw__story-mask">
+              <p ref={line1Ref} className="gw__story-line1">
+                {activePoster.delivered}
+              </p>
+            </div>
+            <div className="gw__story-mask">
+              <p ref={line2Ref} className="gw__story-line2">
+                {activePoster.purpose}
+              </p>
+            </div>
+          </div>
         </div>
-        <div className="again__swing">
-          <ul className="again__wheel" data-8b-items=":scope > .partner">
-            <li className="partner">
-              <div className="partner__card">
-                <img className="partner__img" src="https://images.unsplash.com/photo-1594386245199-289c2fe0bd0a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8YWlycGxhbmUlMjB3aW5kb3clMjBza3klMjBzdW5zZXR8ZW58MXwxfHx8MTc5MTIwOTcyOHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=730&amp;h=913&amp;q=60" width="900" height="1125" alt="A sunset sky and a wing seen through an airplane window" loading="lazy" />
-                {" "}
-                <div className="partner__text">
-                  <span className="m-badge partner__year">Year 9</span>
-                  <h3 className="m-text-4 partner__name">Vela Air</h3>
-                  <p className="m-text partner__line">From the booking flow to the boarding gate.</p>
-                </div>
-              </div>
-            </li>
-            <li className="partner">
-              <div className="partner__card">
-                <img className="partner__img" src="https://images.unsplash.com/photo-1532713107108-dfb5d8d2fc42?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8YmFyaXN0YSUyMHBvdXJpbmclMjBjb2ZmZWV8ZW58MXwxfHx8MTc5MTIwOTcyOXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=730&amp;h=913&amp;q=60" width="900" height="1125" alt="A barista pouring milk into a latte" loading="lazy" />
-                {" "}
-                <div className="partner__text">
-                  <span className="m-badge partner__year">Year 4</span>
-                  <h3 className="m-text-4 partner__name">Kiln Coffee</h3>
-                  <p className="m-text partner__line">One roastery grew into a subscription habit.</p>
-                </div>
-              </div>
-            </li>
-            <li className="partner">
-              <div className="partner__card">
-                <img className="partner__img" src="https://images.unsplash.com/photo-1658296777645-0f389d06867c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8aGlrZXIlMjBtb3VudGFpbiUyMHJpZGdlfGVufDF8MXx8fDE3OTEyMDk3Mjl8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=730&amp;h=913&amp;q=60" width="900" height="1125" alt="A hiker with a backpack standing on a rock above green mountains" loading="lazy" />
-                {" "}
-                <div className="partner__text">
-                  <span className="m-badge partner__year">Year 6</span>
-                  <h3 className="m-text-4 partner__name">Larch Outdoor</h3>
-                  <p className="m-text partner__line">A storefront rebuilt around the off-season.</p>
-                </div>
-              </div>
-            </li>
-            <li className="partner">
-              <div className="partner__card">
-                <img className="partner__img" src="https://images.unsplash.com/photo-1558324190-c940eb141401?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8bmVvbiUyMGFyY2FkZSUyMGdhbWluZ3xlbnwxfDF8fHwxNzkxMjA5NzMwfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=730&amp;h=913&amp;q=60" width="900" height="1125" alt="Rows of arcade machines glowing with neon light" loading="lazy" />
-                {" "}
-                <div className="partner__text">
-                  <span className="m-badge partner__year">Year 7</span>
-                  <h3 className="m-text-4 partner__name">Tessera Games</h3>
-                  <p className="m-text partner__line">A launch campaign for every season since day one.</p>
-                </div>
-              </div>
-            </li>
-            <li className="partner">
-              <div className="partner__card">
-                <img className="partner__img" src="https://images.unsplash.com/photo-1641675301559-468f9f4ca037?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8Y2l0eSUyMGhhbGwlMjBwZW9wbGUlMjBzdHJlZXR8ZW58MXwxfHx8MTc5MTIwOTczMHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=730&amp;h=913&amp;q=60" width="900" height="1125" alt="A cyclist riding past a red-brick city hall under a blue sky" loading="lazy" />
-                {" "}
-                <div className="partner__text">
-                  <span className="m-badge partner__year">Year 8</span>
-                  <h3 className="m-text-4 partner__name">Civic Lab</h3>
-                  <p className="m-text partner__line">Public services people can finish on a phone.</p>
-                </div>
-              </div>
-            </li>
-            <li className="partner">
-              <div className="partner__card">
-                <img className="partner__img" src="https://images.unsplash.com/photo-1761234852163-23f2ededd04e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8ZG9jdG9yJTIwcGF0aWVudCUyMGNsaW5pY3xlbnwxfDF8fHwxNzkxMjA5NzMxfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=730&amp;h=913&amp;q=60" width="900" height="1125" alt="A nurse comforting a young child on a sofa" loading="lazy" />
-                {" "}
-                <div className="partner__text">
-                  <span className="m-badge partner__year">Year 5</span>
-                  <h3 className="m-text-4 partner__name">Marrow Health</h3>
-                  <p className="m-text partner__line">One patient app across three hospital systems.</p>
-                </div>
-              </div>
-            </li>
+
+        <div ref={fieldRef} className="gw__field">
+          <ul ref={wheelRef} className="gw__wheel">
+            {POSTERS.map((poster, idx) => {
+              const isHero = idx === heroIndex;
+              const posterImg = (
+                <img
+                  className="gw__poster-img"
+                  src={poster.src}
+                  width="1086"
+                  height="1448"
+                  alt={`${poster.client} — ${poster.category}`}
+                  loading={idx <= 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              );
+
+              return (
+                <li
+                  key={poster.id}
+                  ref={(el) => {
+                    orbitRefs.current[idx] = el;
+                  }}
+                  className="gw__orbit"
+                >
+                  <div
+                    ref={(el) => {
+                      perspRefs.current[idx] = el;
+                    }}
+                    className="gw__persp"
+                  >
+                    <div
+                      ref={(el) => {
+                        tiltRefs.current[idx] = el;
+                      }}
+                      className="gw__tilt"
+                      onPointerMove={(e) => handlePointerMove(idx, e)}
+                      onPointerLeave={() => handlePointerLeave(idx)}
+                    >
+                      {poster.url ? (
+                        <a
+                          className="gw__poster"
+                          href={poster.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-hero={isHero ? 'true' : 'false'}
+                          data-cursor={isHero ? poster.cursorMode : undefined}
+                        >
+                          {posterImg}
+                        </a>
+                      ) : (
+                        <div className="gw__poster" data-hero={isHero ? 'true' : 'false'}>
+                          {posterImg}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
+        </div>
+
+        <div className="gw__nav">
+          <span className="gw__index" aria-live="polite">
+            <strong>{activePoster.num}</strong> / {String(total).padStart(2, '0')}
+          </span>
+          <div className="gw__track" aria-hidden="true">
+            <span ref={fillRef} className="gw__fill" style={{ transform: 'scaleX(0.06)' }} />
+          </div>
         </div>
       </div>
     </section>
