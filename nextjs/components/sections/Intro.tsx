@@ -95,7 +95,7 @@ export default function Intro() {
       html.setAttribute('data-intro', 'done');
     };
 
-    const failSafe = window.setTimeout(finishIntro, 4800);
+    const failSafe = window.setTimeout(finishIntro, 6200);
 
     // Prepare hero elements immediately before fonts resolve
     if (heroStage) gsap.set(heroStage, { opacity: 0 });
@@ -390,6 +390,7 @@ export default function Intro() {
         tl.set(heroStage, { opacity: 1 }, 3.5);
       }
       tl.to(portal, { opacity: 0, duration: 0.08, ease: 'none' }, 3.52);
+      tl.timeScale(0.75);
     };
 
     const fontsTimeout = window.setTimeout(runTimeline, 280);
